@@ -35,7 +35,7 @@
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-i18next": "^17.0.14",
-    "tdkit": "npm:@mengtaoxin/tdkit@^0.1.0",
+    "tdkit": "npm:@smtsh/tdkit@^0.3.1",
     "zustand": "^5.0.15"
   },
   "devDependencies": {

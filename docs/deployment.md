@@ -26,12 +26,12 @@ This PR does **not** disable Git auto-deploy or disconnect the repo. After a suc
 
 Add these under **Settings → Secrets and variables → Actions** (never commit values).
 
-| Secret              | Purpose                                                                                                                                   |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `VERCEL_TOKEN`      | Vercel token with deploy access for the team that owns the project                                                                        |
-| `VERCEL_ORG_ID`     | Team (or user) ID — Vercel team settings or `.vercel/project.json` after `vercel link`                                                    |
-| `VERCEL_PROJECT_ID` | Linked Vercel project ID — project settings or `.vercel/project.json`                                                                     |
-| `NODE_AUTH_TOKEN`   | GitHub PAT with `read:packages` (or org-approved token) for `@mengtaoxin/tdkit` and `@smtsh/oxc-config` during `npm ci` in `vercel build` |
+| Secret              | Purpose                                                                                                                              |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `VERCEL_TOKEN`      | Vercel token with deploy access for the team that owns the project                                                                   |
+| `VERCEL_ORG_ID`     | Team (or user) ID — Vercel team settings or `.vercel/project.json` after `vercel link`                                               |
+| `VERCEL_PROJECT_ID` | Linked Vercel project ID — project settings or `.vercel/project.json`                                                                |
+| `NODE_AUTH_TOKEN`   | GitHub PAT with `read:packages` (or org-approved token) for `@smtsh/tdkit` and `@smtsh/oxc-config` during `npm ci` in `vercel build` |
 
 `.npmrc` maps GitHub Packages auth to `NODE_AUTH_TOKEN`; the workflow passes it only into the **Build** step.
 
