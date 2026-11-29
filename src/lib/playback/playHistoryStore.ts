@@ -1,6 +1,6 @@
-import Dexie, { type Table } from 'dexie';
+import Dexie, { type Table } from "dexie";
 
-import { playHistoryRetentionCutoff } from './playHistoryStats';
+import { playHistoryRetentionCutoff } from "./playHistoryStats";
 
 export type PlayHistoryRecord = {
   id?: number;
@@ -9,20 +9,20 @@ export type PlayHistoryRecord = {
   endedAt: number;
 };
 
-const db = new Dexie('play-history') as Dexie & {
+const db = new Dexie("play-history") as Dexie & {
   plays: Table<PlayHistoryRecord, number>;
 };
 
 db.version(1).stores({
-  plays: '++id, startedAt',
+  plays: "++id, startedAt",
 });
 
 async function deleteOlderThan(cutoffStartedAt: number): Promise<void> {
-  await db.plays.where('startedAt').below(cutoffStartedAt).delete();
+  await db.plays.where("startedAt").below(cutoffStartedAt).delete();
 }
 
 /** Persist a play session, then asynchronously drop records older than 30 days. */
-export async function savePlayRecord(record: Omit<PlayHistoryRecord, 'id'>): Promise<void> {
+export async function savePlayRecord(record: Omit<PlayHistoryRecord, "id">): Promise<void> {
   await db.plays.add(record);
 
   const cutoff = playHistoryRetentionCutoff(Date.now());

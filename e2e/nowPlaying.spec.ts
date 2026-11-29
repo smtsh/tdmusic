@@ -1,43 +1,43 @@
-import { test, expect } from './fixtures';
-import type { Page } from '@playwright/test';
+import { test, expect } from "./fixtures";
+import type { Page } from "@playwright/test";
 
 async function openQueueSheet(page: Page) {
-  await page.getByRole('button', { name: 'Open queue' }).click();
-  await expect(page.getByTestId('now-playing-queue-sheet')).toBeVisible();
+  await page.getByRole("button", { name: "Open queue" }).click();
+  await expect(page.getByTestId("now-playing-queue-sheet")).toBeVisible();
 }
 
 const PLAYER_STATE = {
   v: 1,
-  queue: ['smile-in-the-wind', 'drink-in-the-wind', 'life-in-the-wind'],
-  originalQueue: ['smile-in-the-wind', 'drink-in-the-wind', 'life-in-the-wind'],
-  currentId: 'smile-in-the-wind',
+  queue: ["smile-in-the-wind", "drink-in-the-wind", "life-in-the-wind"],
+  originalQueue: ["smile-in-the-wind", "drink-in-the-wind", "life-in-the-wind"],
+  currentId: "smile-in-the-wind",
   currentIndex: 0,
   currentTime: 0,
-  repeatMode: 'off',
+  repeatMode: "off",
   shuffle: false,
 };
 
 const LONG_SONG_TITLE =
-  'An Extremely Long Song Title That Must Not Wrap Onto A Second Line And Push The Player Controls Down On A Narrow Screen';
+  "An Extremely Long Song Title That Must Not Wrap Onto A Second Line And Push The Player Controls Down On A Narrow Screen";
 
-test('song title stays on one line when the title is long on a narrow screen', async ({ page }) => {
+test("song title stays on one line when the title is long on a narrow screen", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
-  await page.route('**/sample/configs.json', async (route) => {
+  await page.route("**/sample/configs.json", async (route) => {
     const response = await route.fetch();
     const json = (await response.json()) as {
       songs: { id: string; title?: string }[];
     };
-    const song = json.songs.find((item) => item.id === 'smile-in-the-wind');
+    const song = json.songs.find((item) => item.id === "smile-in-the-wind");
     if (song) song.title = LONG_SONG_TITLE;
     await route.fulfill({ json });
   });
   await page.addInitScript((state) => {
-    localStorage.setItem('tdmusic.player', JSON.stringify(state));
+    localStorage.setItem("tdmusic.player", JSON.stringify(state));
   }, PLAYER_STATE);
 
-  await page.goto('/now-playing');
+  await page.goto("/now-playing");
 
-  const title = page.getByRole('heading', { level: 5, name: LONG_SONG_TITLE });
+  const title = page.getByRole("heading", { level: 5, name: LONG_SONG_TITLE });
   await expect(title).toBeVisible();
 
   const titleLayout = await title.evaluate((el) => {
@@ -57,10 +57,10 @@ test('song title stays on one line when the title is long on a narrow screen', a
   expect(titleLayout.scrollHeight).toBeLessThanOrEqual(titleLayout.clientHeight + 1);
 
   const layout = await page.evaluate(() => {
-    const titleEl = document.querySelector('h5');
+    const titleEl = document.querySelector("h5");
     const pageEl = document.querySelector('[data-testid="now-playing-page"]');
     const scroller = document.querySelector('[data-testid="main-scroller"]');
-    const controls = ['Repeat', 'Previous', 'Play', 'Pause', 'Next', 'Shuffle']
+    const controls = ["Repeat", "Previous", "Play", "Pause", "Next", "Shuffle"]
       .map((name) => document.querySelector(`[aria-label="${name}"]`))
       .filter((el): el is HTMLElement => el instanceof HTMLElement);
     const titleBox = titleEl?.getBoundingClientRect();
@@ -99,17 +99,17 @@ test('song title stays on one line when the title is long on a narrow screen', a
   }
 });
 
-test('queue heading stays on one line on a narrow screen', async ({ page }) => {
+test("queue heading stays on one line on a narrow screen", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.addInitScript((state) => {
-    localStorage.setItem('tdmusic.player', JSON.stringify(state));
+    localStorage.setItem("tdmusic.player", JSON.stringify(state));
   }, PLAYER_STATE);
 
-  await page.goto('/now-playing');
+  await page.goto("/now-playing");
   await openQueueSheet(page);
-  await expect(page.getByTestId('clear-upcoming')).toBeVisible();
+  await expect(page.getByTestId("clear-upcoming")).toBeVisible();
 
-  const heading = page.getByRole('heading', { name: 'Now playing queue' });
+  const heading = page.getByRole("heading", { name: "Now playing queue" });
   await expect(heading).toBeVisible();
 
   const lineCount = await heading.evaluate((el) => {
@@ -121,15 +121,15 @@ test('queue heading stays on one line on a narrow screen', async ({ page }) => {
   expect(lineCount).toBe(1);
 });
 
-test('queue rows do not overlap their neighbours', async ({ page }) => {
+test("queue rows do not overlap their neighbours", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.addInitScript((state) => {
-    localStorage.setItem('tdmusic.player', JSON.stringify(state));
+    localStorage.setItem("tdmusic.player", JSON.stringify(state));
   }, PLAYER_STATE);
 
-  await page.goto('/now-playing');
+  await page.goto("/now-playing");
   await openQueueSheet(page);
-  const rows = page.locator('.queue-list .track-row');
+  const rows = page.locator(".queue-list .track-row");
   await expect(rows).toHaveCount(3);
 
   const boxes = await rows.evaluateAll((els) =>
@@ -143,23 +143,23 @@ test('queue rows do not overlap their neighbours', async ({ page }) => {
   }
 });
 
-test('queue list aligns the playing track at the top on entry', async ({ page }) => {
+test("queue list aligns the playing track at the top on entry", async ({ page }) => {
   const ids = Array.from(
     { length: 24 },
-    (_, i) => ['smile-in-the-wind', 'drink-in-the-wind', 'life-in-the-wind'][i % 3]!,
+    (_, i) => ["smile-in-the-wind", "drink-in-the-wind", "life-in-the-wind"][i % 3]!,
   );
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.addInitScript(
     (state) => {
-      localStorage.setItem('tdmusic.player', JSON.stringify(state));
+      localStorage.setItem("tdmusic.player", JSON.stringify(state));
     },
     { ...PLAYER_STATE, queue: ids, originalQueue: ids, currentId: ids[8], currentIndex: 8 },
   );
 
-  await page.goto('/now-playing');
-  await expect(page.getByTestId('now-playing-page')).toBeVisible();
+  await page.goto("/now-playing");
+  await expect(page.getByTestId("now-playing-page")).toBeVisible();
   await openQueueSheet(page);
   await expect
-    .poll(async () => page.locator('.queue-list').evaluate((el) => (el as HTMLElement).scrollTop))
+    .poll(() => page.locator(".queue-list").evaluate((el) => (el as HTMLElement).scrollTop))
     .toBe(8 * 64);
 });

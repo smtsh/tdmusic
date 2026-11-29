@@ -1,16 +1,16 @@
-import 'fake-indexeddb/auto';
-import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
-import { Blob as NodeBlob, File as NodeFile } from 'node:buffer';
-import { afterEach, beforeAll, beforeEach } from 'vitest';
+import "fake-indexeddb/auto";
+import "@testing-library/jest-dom/vitest";
+import { cleanup } from "@testing-library/react";
+import { Blob as NodeBlob, File as NodeFile } from "node:buffer";
+import { afterEach, beforeAll, beforeEach } from "vitest";
 
-import '@/i18n';
-import { bindAppCatalogBootstrap } from '@/stores/bindAppCatalog';
-import { useCatalogStore } from '@/stores/catalog';
-import { usePlayerStore } from '@/stores/player';
-import { useSettingsStore } from '@/stores/settings';
-import { buildCatalogSnapshot } from '@/lib/catalog/catalogIndex';
-import { readStoredConfigUrl } from '@/lib/catalog/configUrl';
+import "@/i18n";
+import { bindAppCatalogBootstrap } from "@/stores/bindAppCatalog";
+import { useCatalogStore } from "@/stores/catalog";
+import { usePlayerStore } from "@/stores/player";
+import { useSettingsStore } from "@/stores/settings";
+import { buildCatalogSnapshot } from "@/lib/catalog/catalogIndex";
+import { readStoredConfigUrl } from "@/lib/catalog/configUrl";
 
 bindAppCatalogBootstrap();
 
@@ -46,7 +46,7 @@ beforeEach(() => {
     currentTime: 0,
     duration: 0,
     playing: false,
-    repeatMode: 'off',
+    repeatMode: "off",
     shuffle: false,
     loadToken: 0,
     seekTo: null,
@@ -68,8 +68,8 @@ beforeAll(() => {
   // Treat observed targets as visible (same contract as the previous stub).
   globalThis.IntersectionObserver = class {
     readonly root: Element | Document | null = null;
-    readonly rootMargin = '';
-    readonly scrollMargin = '';
+    readonly rootMargin = "";
+    readonly scrollMargin = "";
     readonly thresholds: ReadonlyArray<number> = [];
     #callback: IntersectionObserverCallback;
 
@@ -101,7 +101,7 @@ beforeAll(() => {
     }
   } as typeof IntersectionObserver;
 
-  Object.defineProperty(window, 'matchMedia', {
+  Object.defineProperty(window, "matchMedia", {
     writable: true,
     value: (query: string) => ({
       matches: false,

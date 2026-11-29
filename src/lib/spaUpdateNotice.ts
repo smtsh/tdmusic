@@ -1,7 +1,7 @@
-import { resolveLocale, type AppLocale } from '@/lib/locale';
+import { resolveLocale, type AppLocale } from "@/lib/locale";
 
-export const SPA_UPDATE_NOTICE_URL = 'https://spa-update-notice.smt.sh/update-required.js';
-export const SPA_UPDATE_APP_NAME = 'tdmusic';
+export const SPA_UPDATE_NOTICE_URL = "https://spa-update-notice.smt.sh/update-required.js";
+export const SPA_UPDATE_APP_NAME = "tdmusic";
 
 export type SpaUpdateNoticeOptions = {
   lang?: AppLocale;
@@ -30,7 +30,7 @@ let scriptLoadPromise: Promise<void> | null = null;
 function resolveOptions(options: SpaUpdateNoticeOptions = {}): SpaUpdateNoticeOptions {
   return {
     appName: SPA_UPDATE_APP_NAME,
-    container: '#root',
+    container: "#root",
     lang: resolveLocale(),
     ...options,
   };
@@ -40,7 +40,7 @@ function ensureSpaUpdateNotice(): Promise<void> {
   if (window.SpaUpdateNotice) return Promise.resolve();
   if (!scriptLoadPromise) {
     scriptLoadPromise = new Promise<void>((resolve) => {
-      const script = document.createElement('script');
+      const script = document.createElement("script");
       script.src = SPA_UPDATE_NOTICE_URL;
       script.async = true;
       script.onload = () => resolve();

@@ -4,9 +4,9 @@ import {
   type PlaybackAudioElement,
   type PlaybackSessionHooks,
   type PlaybackSessionPlayer,
-} from '@/lib/playback/playbackSession';
-import { reportFailure } from '@/lib/reportFailure';
-import type { RepeatMode } from '@/lib/playback/playerLogic';
+} from "@/lib/playback/playbackSession";
+import { reportFailure } from "@/lib/reportFailure";
+import type { RepeatMode } from "@/lib/playback/playerLogic";
 
 export type PlaybackTransportDeps = {
   getAudio: () => PlaybackAudioElement | null;
@@ -131,7 +131,7 @@ export function createPlaybackTransport(deps: PlaybackTransportDeps) {
 
   function onRepeatModeChange(mode: RepeatMode) {
     const audio = deps.getAudio();
-    if (audio) audio.loop = mode === 'one';
+    if (audio) audio.loop = mode === "one";
   }
 
   function onTimeUpdate() {
@@ -179,7 +179,7 @@ export function createPlaybackTransport(deps: PlaybackTransportDeps) {
     if (!isBoundToCurrent()) return;
     deps.playHistory?.onStop();
     deps.onEnded();
-    if (deps.getRepeatMode() === 'one') {
+    if (deps.getRepeatMode() === "one") {
       const audio = deps.getAudio();
       if (!audio) return;
       const seek = deps.getSeekTo();
@@ -203,7 +203,7 @@ export function createPlaybackTransport(deps: PlaybackTransportDeps) {
 
   function syncLoopFromRepeatMode() {
     const audio = deps.getAudio();
-    if (audio) audio.loop = deps.getRepeatMode() === 'one';
+    if (audio) audio.loop = deps.getRepeatMode() === "one";
   }
 
   return {

@@ -1,10 +1,10 @@
-import { resolveDisplayAlbum, resolveDisplayArtist } from './displayLabels';
-import { mergeTrackDisplay } from './mergeTrackMeta';
-import type { MusicTrack } from './normalizeCatalog';
-import { ensureTrackMetadata, type MetadataParser } from '../cache/trackMetadata';
+import { resolveDisplayAlbum, resolveDisplayArtist } from "./displayLabels";
+import { mergeTrackDisplay } from "./mergeTrackMeta";
+import type { MusicTrack } from "./normalizeCatalog";
+import { ensureTrackMetadata, type MetadataParser } from "../cache/trackMetadata";
 
-export type EnrichableTrack = Pick<MusicTrack, 'id' | 'url'> &
-  Partial<Pick<MusicTrack, 'title' | 'artist' | 'album' | 'cover'>>;
+export type EnrichableTrack = Pick<MusicTrack, "id" | "url"> &
+  Partial<Pick<MusicTrack, "title" | "artist" | "album" | "cover">>;
 
 export type DisplayPatch = {
   displayTitle: string;

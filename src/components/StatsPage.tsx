@@ -1,21 +1,21 @@
-import { useEffect, useState } from 'react';
-import Box from '@mui/material/Box';
-import Container from '@mui/material/Container';
-import List from '@mui/material/List';
-import ListItem from '@mui/material/ListItem';
-import ListItemText from '@mui/material/ListItemText';
-import ToggleButton from '@mui/material/ToggleButton';
-import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
-import Typography from '@mui/material/Typography';
-import { useTranslation } from 'react-i18next';
+import { useEffect, useState } from "react";
+import Box from "@mui/material/Box";
+import Container from "@mui/material/Container";
+import List from "@mui/material/List";
+import ListItem from "@mui/material/ListItem";
+import ListItemText from "@mui/material/ListItemText";
+import ToggleButton from "@mui/material/ToggleButton";
+import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
+import Typography from "@mui/material/Typography";
+import { useTranslation } from "react-i18next";
 
-import { localizeArtistName } from '@/lib/catalog/displayLabels';
+import { localizeArtistName } from "@/lib/catalog/displayLabels";
 import {
   getPlayCountStats,
   type PlayCountRow,
   type PlayStatsRangeDays,
-} from '@/lib/playback/playHistory';
-import { useCatalogStore } from '@/stores/catalog';
+} from "@/lib/playback/playHistory";
+import { useCatalogStore } from "@/stores/catalog";
 
 const RANGE_OPTIONS: readonly PlayStatsRangeDays[] = [3, 7, 30];
 
@@ -49,8 +49,8 @@ export function StatsPage() {
         onChange={(_event, value: PlayStatsRangeDays | null) => {
           if (value != null) setRangeDays(value);
         }}
-        aria-label={t('stats.rangeLabel')}
-        sx={{ mb: 2, flexWrap: 'wrap', gap: 0.5 }}
+        aria-label={t("stats.rangeLabel")}
+        sx={{ mb: 2, flexWrap: "wrap", gap: 0.5 }}
       >
         {RANGE_OPTIONS.map((days) => (
           <ToggleButton key={days} value={days} data-testid={`stats-range-${days}`}>
@@ -61,7 +61,7 @@ export function StatsPage() {
 
       {!loaded ? null : rows.length === 0 ? (
         <Typography variant="body2" color="text.secondary">
-          {t('stats.empty')}
+          {t("stats.empty")}
         </Typography>
       ) : (
         <List disablePadding>
@@ -70,7 +70,7 @@ export function StatsPage() {
             const title = track?.displayTitle ?? row.trackId;
             const artist = track
               ? localizeArtistName(track.displayArtist, t)
-              : t('player.unknownArtist');
+              : t("player.unknownArtist");
             return (
               <ListItem
                 key={row.trackId}
@@ -90,13 +90,13 @@ export function StatsPage() {
                   component="span"
                   data-testid={`stats-count-${row.trackId}`}
                   sx={{
-                    typography: 'body2',
-                    color: 'text.secondary',
-                    fontVariantNumeric: 'tabular-nums',
+                    typography: "body2",
+                    color: "text.secondary",
+                    fontVariantNumeric: "tabular-nums",
                     flexShrink: 0,
                   }}
                 >
-                  {t('stats.playCount', { count: row.playCount })}
+                  {t("stats.playCount", { count: row.playCount })}
                 </Box>
               </ListItem>
             );

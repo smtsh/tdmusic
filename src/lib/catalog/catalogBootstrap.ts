@@ -1,7 +1,7 @@
 import {
   createCatalogBootstrap,
   type CatalogBootstrapPorts,
-} from '@/lib/catalog/createCatalogBootstrap';
+} from "@/lib/catalog/createCatalogBootstrap";
 
 export { createCatalogBootstrap };
 export type { CatalogBootstrapPorts };
@@ -17,7 +17,7 @@ export function bindCatalogBootstrap(ports: CatalogBootstrapPorts) {
 
 function api(): CatalogBootstrapApi {
   if (!bound) {
-    throw new Error('Catalog bootstrap is not bound');
+    throw new Error("Catalog bootstrap is not bound");
   }
   return bound;
 }

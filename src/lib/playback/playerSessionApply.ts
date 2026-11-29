@@ -1,4 +1,4 @@
-import type { QueueSession } from './queueSession';
+import type { QueueSession } from "./queueSession";
 
 /** Pick the queue-session fields from a larger player snapshot. */
 export function readQueueSession(s: QueueSession): QueueSession {
@@ -42,7 +42,7 @@ export function buildCuePatch(
   };
 }
 
-export type PersistMode = 'flush' | 'schedule' | 'none';
+export type PersistMode = "flush" | "schedule" | "none";
 
 /** Unify session writes: cue (autoPlay / loadToken) and persist timing. */
 export function createPlayerSessionApply(options: {
@@ -56,10 +56,10 @@ export function createPlayerSessionApply(options: {
     options.set(buildCuePatch(session, options.getLoadToken(), cue));
   }
 
-  function applySession(session: QueueSession, persist: PersistMode = 'flush') {
+  function applySession(session: QueueSession, persist: PersistMode = "flush") {
     options.set(session);
-    if (persist === 'flush') options.flushPersist();
-    else if (persist === 'schedule') options.schedulePersist();
+    if (persist === "flush") options.flushPersist();
+    else if (persist === "schedule") options.schedulePersist();
   }
 
   function applyCueAndFlush(session: QueueSession, cue: CueOptions) {

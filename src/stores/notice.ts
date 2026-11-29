@@ -1,4 +1,4 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 
 type NoticeState = {
   message: string;
@@ -9,7 +9,7 @@ type NoticeState = {
 };
 
 export const useNoticeStore = create<NoticeState>((set) => ({
-  message: '',
+  message: "",
   open: false,
   nonce: 0,
   show(message: string) {

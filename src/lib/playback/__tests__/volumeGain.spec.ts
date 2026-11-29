@@ -1,15 +1,15 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { createVolumeGainController } from '@/lib/playback/volumeGain';
+import { createVolumeGainController } from "@/lib/playback/volumeGain";
 
-describe('createVolumeGainController', () => {
+describe("createVolumeGainController", () => {
   const previousAudioContext = window.AudioContext;
 
   afterEach(() => {
     window.AudioContext = previousAudioContext;
   });
 
-  it('sets element volume to percent/100 without creating an AudioContext', () => {
+  it("sets element volume to percent/100 without creating an AudioContext", () => {
     const audio = { volume: 1 } as HTMLAudioElement;
     const AudioContextCtor = vi.fn<() => AudioContext>();
     window.AudioContext = AudioContextCtor as unknown as typeof AudioContext;
@@ -21,7 +21,7 @@ describe('createVolumeGainController', () => {
     expect(AudioContextCtor).not.toHaveBeenCalled();
   });
 
-  it('clamps element volume to [0, 1]', () => {
+  it("clamps element volume to [0, 1]", () => {
     const audio = { volume: 1 } as HTMLAudioElement;
     const controller = createVolumeGainController({ getAudio: () => audio });
 
@@ -32,7 +32,7 @@ describe('createVolumeGainController', () => {
     expect(audio.volume).toBe(0);
   });
 
-  it('no-ops when audio is unavailable', () => {
+  it("no-ops when audio is unavailable", () => {
     const controller = createVolumeGainController({ getAudio: () => null });
 
     expect(() => controller.setRatio(80)).not.toThrow();

@@ -1,6 +1,6 @@
 const CONCURRENCY = 3;
 
-export type DownloadPriority = 'high' | 'normal' | 'low';
+export type DownloadPriority = "high" | "normal" | "low";
 
 const RANK: Record<DownloadPriority, number> = { high: 2, normal: 1, low: 0 };
 
@@ -64,7 +64,7 @@ function enqueue(job: Job): void {
  */
 export function startAudioDownloadJob<T>(
   fn: (signal: AbortSignal) => Promise<T>,
-  priority: DownloadPriority = 'normal',
+  priority: DownloadPriority = "normal",
 ): AudioDownloadJob<T> {
   let resolveDone!: (value: T) => void;
   let rejectDone!: (reason: unknown) => void;
@@ -126,13 +126,13 @@ export function startAudioDownloadJob<T>(
 
 export function withAudioDownloadSlot<T>(
   fn: (signal: AbortSignal) => Promise<T>,
-  priority: DownloadPriority = 'normal',
+  priority: DownloadPriority = "normal",
 ): Promise<T> {
   return startAudioDownloadJob(fn, priority).done;
 }
 
 function abortError(): DOMException {
-  return new DOMException('The operation was aborted.', 'AbortError');
+  return new DOMException("The operation was aborted.", "AbortError");
 }
 
 /** Stop queued and running jobs of one priority. They are not restarted. */

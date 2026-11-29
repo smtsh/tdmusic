@@ -1,6 +1,6 @@
-import { ensureTrackCached } from '../cache/musicCache';
-import { isPlayablePath } from '../paths';
-import { upcomingQueueIds, type RepeatMode } from './playerLogic';
+import { ensureTrackCached } from "../cache/musicCache";
+import { isPlayablePath } from "../paths";
+import { upcomingQueueIds, type RepeatMode } from "./playerLogic";
 
 export type PrefetchTrackRef = { id: string; url: string };
 

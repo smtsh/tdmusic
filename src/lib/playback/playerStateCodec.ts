@@ -1,4 +1,4 @@
-import type { RepeatMode } from './playerLogic';
+import type { RepeatMode } from "./playerLogic";
 
 export type PersistedPlayerState = {
   queue: string[];
@@ -15,7 +15,7 @@ export type PersistedPlayerState = {
   shuffle: boolean;
 };
 
-export const PLAYER_STORAGE_KEY = 'tdmusic.player';
+export const PLAYER_STORAGE_KEY = "tdmusic.player";
 export const PLAYER_STATE_VERSION = 1;
 
 export function serializePlayerState(state: PersistedPlayerState): string {
@@ -28,20 +28,20 @@ export function parsePlayerState(raw: string | null): PersistedPlayerState | nul
     const data = JSON.parse(raw) as Partial<PersistedPlayerState> & { v?: unknown };
     if (data.v != null && data.v !== PLAYER_STATE_VERSION) return null;
     if (!Array.isArray(data.queue)) return null;
-    const queue = data.queue.filter((id): id is string => typeof id === 'string');
+    const queue = data.queue.filter((id): id is string => typeof id === "string");
     const originalQueue = Array.isArray(data.originalQueue)
-      ? data.originalQueue.filter((id): id is string => typeof id === 'string')
+      ? data.originalQueue.filter((id): id is string => typeof id === "string")
       : [...queue];
     return {
       queue,
       originalQueue,
-      currentId: typeof data.currentId === 'string' ? data.currentId : null,
-      currentIndex: typeof data.currentIndex === 'number' ? data.currentIndex : -1,
-      currentTime: typeof data.currentTime === 'number' ? data.currentTime : 0,
+      currentId: typeof data.currentId === "string" ? data.currentId : null,
+      currentIndex: typeof data.currentIndex === "number" ? data.currentIndex : -1,
+      currentTime: typeof data.currentTime === "number" ? data.currentTime : 0,
       repeatMode:
-        data.repeatMode === 'off' || data.repeatMode === 'all' || data.repeatMode === 'one'
+        data.repeatMode === "off" || data.repeatMode === "all" || data.repeatMode === "one"
           ? data.repeatMode
-          : 'off',
+          : "off",
       shuffle: Boolean(data.shuffle),
     };
   } catch {

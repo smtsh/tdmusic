@@ -1,4 +1,4 @@
-import { reportFailure } from '@/lib/reportFailure';
+import { reportFailure } from "@/lib/reportFailure";
 
 /** English failure log when a play-time download fails. */
 export function formatDownloadFailureLog(
@@ -15,10 +15,10 @@ export type PlaybackMediaError = {
 };
 
 const MEDIA_ERROR_CODE: Record<number, string> = {
-  1: 'MEDIA_ERR_ABORTED',
-  2: 'MEDIA_ERR_NETWORK',
-  3: 'MEDIA_ERR_DECODE',
-  4: 'MEDIA_ERR_SRC_NOT_SUPPORTED',
+  1: "MEDIA_ERR_ABORTED",
+  2: "MEDIA_ERR_NETWORK",
+  3: "MEDIA_ERR_DECODE",
+  4: "MEDIA_ERR_SRC_NOT_SUPPORTED",
 };
 
 /** English failure log when the bound audio element cannot play the current track. */
@@ -46,8 +46,8 @@ export type PlaybackAudioElement = {
   load: () => void;
   play: () => Promise<void>;
   pause: () => void;
-  addEventListener: HTMLAudioElement['addEventListener'];
-  removeEventListener: HTMLAudioElement['removeEventListener'];
+  addEventListener: HTMLAudioElement["addEventListener"];
+  removeEventListener: HTMLAudioElement["removeEventListener"];
 };
 
 export type PlaybackSessionPlayer = {
@@ -91,7 +91,7 @@ export function createPlaybackSession(
 
   function detachLoadedMetadata(audio: PlaybackAudioElement) {
     if (!loadedMetadataHandler) return;
-    audio.removeEventListener('loadedmetadata', loadedMetadataHandler);
+    audio.removeEventListener("loadedmetadata", loadedMetadataHandler);
     loadedMetadataHandler = null;
   }
 
@@ -137,11 +137,11 @@ export function createPlaybackSession(
           });
         }
         hooks.schedulePrefetch();
-        audio.removeEventListener('loadedmetadata', onLoaded);
+        audio.removeEventListener("loadedmetadata", onLoaded);
         if (loadedMetadataHandler === onLoaded) loadedMetadataHandler = null;
       };
       loadedMetadataHandler = onLoaded;
-      audio.addEventListener('loadedmetadata', onLoaded);
+      audio.addEventListener("loadedmetadata", onLoaded);
     } catch (error) {
       if (!isCurrentLoad(generation, id)) return;
       const message = formatDownloadFailureLog(track, error);

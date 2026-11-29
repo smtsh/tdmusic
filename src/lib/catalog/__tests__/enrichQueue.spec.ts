@@ -1,6 +1,6 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from "vitest";
 
-import { clearEnrichQueue, enqueueEnrich, getEnrichQueueStatsForTests } from '../enrichQueue';
+import { clearEnrichQueue, enqueueEnrich, getEnrichQueueStatsForTests } from "../enrichQueue";
 
 async function flush() {
   await Promise.resolve();
@@ -8,12 +8,12 @@ async function flush() {
   await Promise.resolve();
 }
 
-describe('enrichQueue', () => {
+describe("enrichQueue", () => {
   beforeEach(() => {
     clearEnrichQueue();
   });
 
-  it('runs at most two tasks concurrently', async () => {
+  it("runs at most two tasks concurrently", async () => {
     const started: number[] = [];
     const finished: number[] = [];
     const releases = new Map<number, () => void>();
@@ -44,11 +44,11 @@ describe('enrichQueue', () => {
     releases.get(3)!();
     await Promise.all([p1, p2, p3]);
     await flush();
-    expect(finished.sort()).toEqual([1, 2, 3]);
+    expect(finished.sort((a, b) => a - b)).toEqual([1, 2, 3]);
     expect(getEnrichQueueStatsForTests()).toEqual({ active: 0, pending: 0 });
   });
 
-  it('clearEnrichQueue drops pending work', async () => {
+  it("clearEnrichQueue drops pending work", async () => {
     const releases = new Map<number, () => void>();
     const makeTask = (id: number) => () =>
       new Promise<void>((resolve) => {

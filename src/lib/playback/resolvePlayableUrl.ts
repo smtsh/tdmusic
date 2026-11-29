@@ -4,8 +4,8 @@ import {
   isMusicCacheStorageError,
   isMusicCacheUnavailable,
   markMusicCacheUnavailable,
-} from '../cache/musicCache';
-import { isPlayablePath } from '../paths';
+} from "../cache/musicCache";
+import { isPlayablePath } from "../paths";
 
 /**
  * Resolve a playable URL for a track path.
@@ -18,7 +18,7 @@ export async function resolvePlayableUrl(path: string, id?: string): Promise<str
   if (isMusicCacheUnavailable()) return path;
 
   try {
-    await ensureTrackCached(path, id, { priority: 'high' });
+    await ensureTrackCached(path, id, { priority: "high" });
     const blobUrl = await getCachedBlobUrl(path);
     if (!blobUrl) throw new Error(`No cached audio for ${path}`);
     return blobUrl;

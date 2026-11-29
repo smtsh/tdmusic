@@ -1,17 +1,17 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { syncMediaSession } from '@/lib/playback/mediaSession';
-import type { DisplayTrack } from '@/lib/catalog/catalogIndex';
+import { syncMediaSession } from "@/lib/playback/mediaSession";
+import type { DisplayTrack } from "@/lib/catalog/catalogIndex";
 
 function makeTrack(overrides: Partial<DisplayTrack> = {}): DisplayTrack {
   return {
-    id: 't1',
-    url: '/music/t1.mp3',
+    id: "t1",
+    url: "/music/t1.mp3",
     volumeRatio: 100,
-    displayTitle: 'Song One',
-    displayArtist: 'Artist One',
-    displayAlbum: 'Album One',
-    displayCover: 'blob:cover',
+    displayTitle: "Song One",
+    displayArtist: "Artist One",
+    displayAlbum: "Album One",
+    displayCover: "blob:cover",
     ...overrides,
   };
 }
@@ -41,7 +41,7 @@ function makePlayer(
   };
 }
 
-describe('syncMediaSession', () => {
+describe("syncMediaSession", () => {
   let setPositionState: ReturnType<typeof vi.fn<(state?: MediaPositionState) => void>>;
   let setActionHandler: ReturnType<
     typeof vi.fn<(action: MediaSessionAction, handler: MediaSessionActionHandler | null) => void>
@@ -51,26 +51,26 @@ describe('syncMediaSession', () => {
     setPositionState = vi.fn<(state?: MediaPositionState) => void>();
     setActionHandler =
       vi.fn<(action: MediaSessionAction, handler: MediaSessionActionHandler | null) => void>();
-    Object.defineProperty(navigator, 'mediaSession', {
+    Object.defineProperty(navigator, "mediaSession", {
       configurable: true,
       value: {
         metadata: null,
-        playbackState: 'none',
+        playbackState: "none",
         setActionHandler,
         setPositionState,
       },
     });
     vi.stubGlobal(
-      'MediaMetadata',
+      "MediaMetadata",
       class {
         title: string;
         artist: string;
         album: string;
         artwork: MediaImage[];
         constructor(init: MediaMetadataInit) {
-          this.title = init.title ?? '';
-          this.artist = init.artist ?? '';
-          this.album = init.album ?? '';
+          this.title = init.title ?? "";
+          this.artist = init.artist ?? "";
+          this.album = init.album ?? "";
           this.artwork = init.artwork ?? [];
         }
       },
@@ -79,10 +79,10 @@ describe('syncMediaSession', () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
-    Reflect.deleteProperty(navigator, 'mediaSession');
+    Reflect.deleteProperty(navigator, "mediaSession");
   });
 
-  it('sets position state from player duration and currentTime', () => {
+  it("sets position state from player duration and currentTime", () => {
     syncMediaSession(makeTrack(), makePlayer({ duration: 200, currentTime: 45 }));
 
     expect(setPositionState).toHaveBeenCalledWith({
@@ -92,7 +92,7 @@ describe('syncMediaSession', () => {
     });
   });
 
-  it('clamps position to duration', () => {
+  it("clamps position to duration", () => {
     syncMediaSession(makeTrack(), makePlayer({ duration: 100, currentTime: 150 }));
 
     expect(setPositionState).toHaveBeenCalledWith({
@@ -102,7 +102,7 @@ describe('syncMediaSession', () => {
     });
   });
 
-  it('does not set position state when duration is invalid', () => {
+  it("does not set position state when duration is invalid", () => {
     syncMediaSession(makeTrack(), makePlayer({ duration: 0, currentTime: 10 }));
     expect(setPositionState).not.toHaveBeenCalled();
 
@@ -111,12 +111,12 @@ describe('syncMediaSession', () => {
     expect(setPositionState).not.toHaveBeenCalled();
   });
 
-  it('does not set position state when there is no track', () => {
+  it("does not set position state when there is no track", () => {
     syncMediaSession(undefined, makePlayer());
     expect(setPositionState).not.toHaveBeenCalled();
   });
 
-  it('refreshes position and playback state without replacing metadata', () => {
+  it("refreshes position and playback state without replacing metadata", () => {
     const track = makeTrack();
     const session = navigator.mediaSession;
     syncMediaSession(track, makePlayer({ currentTime: 10, playing: true }));
@@ -127,7 +127,7 @@ describe('syncMediaSession', () => {
     syncMediaSession(track, makePlayer({ currentTime: 40, playing: false }), { metadata: false });
 
     expect(session.metadata).toBe(metadata);
-    expect(session.playbackState).toBe('paused');
+    expect(session.playbackState).toBe("paused");
     expect(setPositionState).toHaveBeenCalledWith({
       duration: 120,
       playbackRate: 1,
@@ -136,19 +136,19 @@ describe('syncMediaSession', () => {
     expect(setActionHandler).not.toHaveBeenCalled();
   });
 
-  it('binds prev/next track and clears seek ±N so lock screen shows track skip', () => {
+  it("binds prev/next track and clears seek ±N so lock screen shows track skip", () => {
     const player = makePlayer();
     syncMediaSession(makeTrack(), player);
 
-    expect(setActionHandler).toHaveBeenCalledWith('previoustrack', expect.any(Function));
-    expect(setActionHandler).toHaveBeenCalledWith('nexttrack', expect.any(Function));
-    expect(setActionHandler).toHaveBeenCalledWith('seekbackward', null);
-    expect(setActionHandler).toHaveBeenCalledWith('seekforward', null);
+    expect(setActionHandler).toHaveBeenCalledWith("previoustrack", expect.any(Function));
+    expect(setActionHandler).toHaveBeenCalledWith("nexttrack", expect.any(Function));
+    expect(setActionHandler).toHaveBeenCalledWith("seekbackward", null);
+    expect(setActionHandler).toHaveBeenCalledWith("seekforward", null);
 
-    const prevHandler = setActionHandler.mock.calls.find((c) => c[0] === 'previoustrack')?.[1] as
+    const prevHandler = setActionHandler.mock.calls.find((c) => c[0] === "previoustrack")?.[1] as
       | (() => void)
       | undefined;
-    const nextHandler = setActionHandler.mock.calls.find((c) => c[0] === 'nexttrack')?.[1] as
+    const nextHandler = setActionHandler.mock.calls.find((c) => c[0] === "nexttrack")?.[1] as
       | (() => void)
       | undefined;
     prevHandler?.();

@@ -1,13 +1,13 @@
-import type { Dispatch, ReactNode, SetStateAction } from 'react';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
-import { Link } from '@tanstack/react-router';
-import { useTranslation } from 'react-i18next';
+import type { Dispatch, ReactNode, SetStateAction } from "react";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import Menu from "@mui/material/Menu";
+import MenuItem from "@mui/material/MenuItem";
+import { Link } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
 
-import type { AppLocale } from '@/lib/locale';
+import type { AppLocale } from "@/lib/locale";
 import {
   isActionNavLink,
   isLocaleNavLink,
@@ -15,7 +15,7 @@ import {
   navItems,
   type NavGroup,
   type NavLink,
-} from '@/components/nav/navConfig';
+} from "@/components/nav/navConfig";
 
 export type DesktopMenuState = { id: string; anchor: HTMLElement } | null;
 
@@ -45,7 +45,7 @@ export function AppDesktopNav({
   const { t } = useTranslation();
 
   function groupActive(item: NavGroup): boolean {
-    return item.key === 'nav.more' ? moreGroupActive : false;
+    return item.key === "nav.more" ? moreGroupActive : false;
   }
 
   function renderChild(child: NavLink): ReactNode {
@@ -99,20 +99,20 @@ export function AppDesktopNav({
       component="nav"
       ref={navRef}
       data-testid="desktop-nav"
-      className={`desktop-nav header-centerline${compactNav ? ' desktop-nav--measure' : ''}`}
+      className={`desktop-nav header-centerline${compactNav ? " desktop-nav--measure" : ""}`}
       aria-hidden={compactNav ? true : undefined}
       sx={{
-        display: 'flex',
-        flexWrap: 'nowrap',
-        alignItems: 'center',
-        whiteSpace: 'nowrap',
-        height: '2.25rem',
+        display: "flex",
+        flexWrap: "nowrap",
+        alignItems: "center",
+        whiteSpace: "nowrap",
+        height: "2.25rem",
         gap: 0.5,
         ...(compactNav
           ? {
-              position: 'absolute',
-              visibility: 'hidden',
-              pointerEvents: 'none',
+              position: "absolute",
+              visibility: "hidden",
+              pointerEvents: "none",
             }
           : {}),
       }}
@@ -131,14 +131,14 @@ export function AppDesktopNav({
                 startIcon={<item.Icon fontSize="small" />}
                 tabIndex={compactNav ? -1 : undefined}
                 aria-haspopup="true"
-                aria-expanded={open ? 'true' : undefined}
+                aria-expanded={open ? "true" : undefined}
                 onClick={(event) =>
                   setDesktopMenu(open ? null : { id: menuId, anchor: event.currentTarget })
                 }
                 sx={{
-                  height: '2.25rem',
-                  minHeight: '2.25rem',
-                  ...(groupActive(item) ? { color: 'primary.main' } : {}),
+                  height: "2.25rem",
+                  minHeight: "2.25rem",
+                  ...(groupActive(item) ? { color: "primary.main" } : {}),
                 }}
               >
                 {t(item.key)}
@@ -148,13 +148,13 @@ export function AppDesktopNav({
                 anchorEl={open ? desktopMenu.anchor : null}
                 open={open}
                 onClose={() => setDesktopMenu(null)}
-                anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-                transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+                anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+                transformOrigin={{ vertical: "top", horizontal: "right" }}
                 transitionDuration={150}
                 slotProps={{
                   paper: {
-                    'data-testid': `${item.menuTestId}-menu`,
-                  } as { 'data-testid': string },
+                    "data-testid": `${item.menuTestId}-menu`,
+                  } as { "data-testid": string },
                   list: {
                     dense: true,
                     sx: { minWidth: 160 },
@@ -177,9 +177,9 @@ export function AppDesktopNav({
             startIcon={<item.Icon fontSize="small" />}
             tabIndex={compactNav ? -1 : undefined}
             sx={{
-              height: '2.25rem',
-              minHeight: '2.25rem',
-              ...(pathname === item.to ? { color: 'primary.main' } : {}),
+              height: "2.25rem",
+              minHeight: "2.25rem",
+              ...(pathname === item.to ? { color: "primary.main" } : {}),
             }}
           >
             {t(item.key)}

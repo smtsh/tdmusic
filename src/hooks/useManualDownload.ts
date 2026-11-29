@@ -1,11 +1,11 @@
-import { useSyncExternalStore } from 'react';
+import { useSyncExternalStore } from "react";
 
 import {
   enqueueManualDownloads,
   isTrackQueuedForDownload,
   subscribeManualDownloads,
   type ManualDownloadTrackRef,
-} from '@/lib/cache/musicCache';
+} from "@/lib/cache/musicCache";
 
 /** Manual (low-priority, persisted) downloads for a list of tracks. */
 export function useManualDownload(tracks: readonly ManualDownloadTrackRef[]) {

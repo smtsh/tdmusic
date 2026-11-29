@@ -1,14 +1,14 @@
-import Alert from '@mui/material/Alert';
-import Container from '@mui/material/Container';
-import LinearProgress from '@mui/material/LinearProgress';
-import { useTranslation } from 'react-i18next';
+import Alert from "@mui/material/Alert";
+import Container from "@mui/material/Container";
+import LinearProgress from "@mui/material/LinearProgress";
+import { useTranslation } from "react-i18next";
 
-import { PlayAllButtons } from '@/components/PlayAllButtons';
-import { TrackList } from '@/components/TrackList';
-import { useTrackListPlayback } from '@/hooks/useTrackListPlayback';
-import { findAlbumGroup } from '@/lib/routes/albumRoutes';
-import { selectAlbums, useCatalogStore } from '@/stores/catalog';
-import type { DisplayTrack } from '@/lib/catalog/catalogIndex';
+import { PlayAllButtons } from "@/components/PlayAllButtons";
+import { TrackList } from "@/components/TrackList";
+import { useTrackListPlayback } from "@/hooks/useTrackListPlayback";
+import { findAlbumGroup } from "@/lib/routes/albumRoutes";
+import { selectAlbums, useCatalogStore } from "@/stores/catalog";
+import type { DisplayTrack } from "@/lib/catalog/catalogIndex";
 
 export function AlbumDetailPage({ albumName }: { albumName: string }) {
   const { t } = useTranslation();
@@ -37,7 +37,7 @@ export function AlbumDetailPage({ albumName }: { albumName: string }) {
     <Container maxWidth={false} className="page">
       {!loading && !album ? (
         <Alert severity="warning" sx={{ mb: 2 }}>
-          {t('album.notFound')}
+          {t("album.notFound")}
         </Alert>
       ) : null}
 

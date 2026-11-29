@@ -1,8 +1,8 @@
-export type ClientStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+export type ClientStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 function isQuotaExceeded(error: unknown): boolean {
   if (error instanceof DOMException) {
-    return error.name === 'QuotaExceededError' || error.code === 22;
+    return error.name === "QuotaExceededError" || error.code === 22;
   }
   return false;
 }

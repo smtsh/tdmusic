@@ -1,7 +1,7 @@
 export type CacheDownloadTrackRef = { id: string; url: string };
 
 type CacheProgressEvent = {
-  phase: 'download' | 'done';
+  phase: "download" | "done";
   loaded: number;
   total: number | null;
 };
@@ -44,7 +44,7 @@ export function reportCacheDownload(
   id: string | undefined,
   progress: CacheProgressEvent,
 ): void {
-  if (progress.phase === 'done') {
+  if (progress.phase === "done") {
     active.delete(sourceUrl);
   } else {
     failures.delete(sourceUrl);

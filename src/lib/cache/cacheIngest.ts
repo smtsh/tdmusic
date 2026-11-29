@@ -5,28 +5,28 @@ import {
   deleteTrackCacheRecords,
   AUDIO_FILE_KEY,
   type TrackCacheMeta,
-} from './cacheStore';
-import { ensureQuota } from './cacheEviction';
+} from "./cacheStore";
+import { ensureQuota } from "./cacheEviction";
 import {
   reportCacheDownload,
   reportCacheDownloadFailure,
   clearCacheDownloadState,
-} from './cacheDownloadState';
+} from "./cacheDownloadState";
 import {
   startAudioDownloadJob,
   type AudioDownloadJob,
   type DownloadPriority,
-} from './downloadLimiter';
+} from "./downloadLimiter";
 import {
   isMusicCacheStorageError,
   isMusicCacheUnavailable,
   markMusicCacheUnavailable,
   musicCacheUnavailableError,
-} from './musicCacheAvailability';
-import { isPlayablePath } from '../paths';
+} from "./musicCacheAvailability";
+import { isPlayablePath } from "../paths";
 
 export type CacheProgress = {
-  phase: 'download' | 'done';
+  phase: "download" | "done";
   loaded: number;
   total: number | null;
 };
@@ -36,7 +36,7 @@ const ensureInFlight = new Map<string, AudioDownloadJob<void>>();
 function isAbortError(error: unknown): boolean {
   // Duck-type by name: jsdom's DOMException is not `instanceof` the Vitest realm's Error.
   return (
-    typeof error === 'object' && error !== null && 'name' in error && error.name === 'AbortError'
+    typeof error === "object" && error !== null && "name" in error && error.name === "AbortError"
   );
 }
 
@@ -56,12 +56,12 @@ async function fetchAsBlob(
   id?: string,
   onProgress?: (progress: CacheProgress) => void,
 ): Promise<Blob> {
-  const response = await fetch(sourceUrl, { cache: 'no-cache', signal });
+  const response = await fetch(sourceUrl, { cache: "no-cache", signal });
   if (!response.ok) {
     throw new Error(`downloadFailed:${response.status}`);
   }
 
-  const totalHeader = response.headers.get('Content-Length');
+  const totalHeader = response.headers.get("Content-Length");
   const total = totalHeader ? Number.parseInt(totalHeader, 10) : null;
   const body = response.body;
   if (!body || total == null || !Number.isFinite(total)) {
@@ -69,7 +69,7 @@ async function fetchAsBlob(
     emitProgress(
       sourceUrl,
       id,
-      { phase: 'download', loaded: blob.size, total: blob.size },
+      { phase: "download", loaded: blob.size, total: blob.size },
       onProgress,
     );
     return blob;
@@ -85,7 +85,7 @@ async function fetchAsBlob(
     if (value) {
       chunks.push(value);
       loaded += value.byteLength;
-      emitProgress(sourceUrl, id, { phase: 'download', loaded, total }, onProgress);
+      emitProgress(sourceUrl, id, { phase: "download", loaded, total }, onProgress);
     }
   }
 
@@ -96,7 +96,7 @@ async function fetchAsBlob(
     offset += chunk.byteLength;
   }
   return new Blob([merged], {
-    type: response.headers.get('Content-Type') ?? 'audio/mpeg',
+    type: response.headers.get("Content-Type") ?? "audio/mpeg",
   });
 }
 
@@ -106,13 +106,13 @@ async function downloadAndStore(
   id?: string,
   onProgress?: (progress: CacheProgress) => void,
 ): Promise<void> {
-  emitProgress(sourceUrl, id, { phase: 'download', loaded: 0, total: null }, onProgress);
+  emitProgress(sourceUrl, id, { phase: "download", loaded: 0, total: null }, onProgress);
 
   try {
     const pendingMeta: TrackCacheMeta = {
       sourceUrl,
       id,
-      status: 'pending',
+      status: "pending",
       downloadedAt: Date.now(),
     };
     await putMeta(pendingMeta);
@@ -123,15 +123,15 @@ async function downloadAndStore(
     const meta: TrackCacheMeta = {
       sourceUrl,
       id,
-      status: 'ready',
+      status: "ready",
       downloadedAt: Date.now(),
     };
     await putMeta(meta);
-    emitProgress(sourceUrl, id, { phase: 'done', loaded: blob.size, total: blob.size }, onProgress);
+    emitProgress(sourceUrl, id, { phase: "done", loaded: blob.size, total: blob.size }, onProgress);
   } catch (error) {
     if (isMusicCacheStorageError(error)) markMusicCacheUnavailable();
     await deleteTrackCacheRecords(sourceUrl).catch(() => {});
-    emitProgress(sourceUrl, id, { phase: 'done', loaded: 0, total: 0 }, onProgress);
+    emitProgress(sourceUrl, id, { phase: "done", loaded: 0, total: 0 }, onProgress);
     throw error;
   }
 }
@@ -151,7 +151,7 @@ export async function ensureTrackCached(
   if (isMusicCacheUnavailable()) throw musicCacheUnavailableError();
 
   const onProgress = options?.onProgress;
-  const priority = options?.priority ?? 'normal';
+  const priority = options?.priority ?? "normal";
 
   let cached = false;
   try {
@@ -161,7 +161,7 @@ export async function ensureTrackCached(
     throw error;
   }
   if (cached) {
-    onProgress?.({ phase: 'done', loaded: 0, total: 0 });
+    onProgress?.({ phase: "done", loaded: 0, total: 0 });
     return;
   }
 
@@ -192,7 +192,7 @@ export async function ensureTrackCached(
 
 export function cancelEnsureInFlight(sourceUrl: string) {
   ensureInFlight.delete(sourceUrl);
-  reportCacheDownload(sourceUrl, undefined, { phase: 'done', loaded: 0, total: 0 });
+  reportCacheDownload(sourceUrl, undefined, { phase: "done", loaded: 0, total: 0 });
 }
 
 export function clearEnsureInFlight() {

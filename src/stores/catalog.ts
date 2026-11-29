@@ -1,4 +1,4 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 
 import {
   buildCatalogSnapshot,
@@ -8,11 +8,11 @@ import {
   type CatalogSearchResult,
   type CatalogSnapshot,
   type DisplayTrack,
-} from '@/lib/catalog/catalogIndex';
-import { enqueueEnrich } from '@/lib/catalog/enrichQueue';
-import { enrichOneTrack } from '@/lib/catalog/enrichTracks';
-import type { CatalogError, NormalizedPlaylist } from '@/lib/catalog/normalizeCatalog';
-import type { NormalizedCatalog } from '@/lib/catalog/runCatalogLoad';
+} from "@/lib/catalog/catalogIndex";
+import { enqueueEnrich } from "@/lib/catalog/enrichQueue";
+import { enrichOneTrack } from "@/lib/catalog/enrichTracks";
+import type { CatalogError, NormalizedPlaylist } from "@/lib/catalog/normalizeCatalog";
+import type { NormalizedCatalog } from "@/lib/catalog/runCatalogLoad";
 
 type CatalogState = {
   snapshot: CatalogSnapshot;
@@ -34,7 +34,7 @@ type CatalogState = {
 
 async function applyEnrichment(
   get: () => CatalogState,
-  set: (partial: Partial<Pick<CatalogState, 'snapshot'>>) => void,
+  set: (partial: Partial<Pick<CatalogState, "snapshot">>) => void,
   track: DisplayTrack,
   options?: { network?: boolean },
 ) {

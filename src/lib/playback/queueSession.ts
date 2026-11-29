@@ -5,7 +5,7 @@ import {
   repeatModeForManualAdvance,
   shuffleUpcoming,
   type RepeatMode,
-} from './playerLogic';
+} from "./playerLogic";
 
 export type QueueSession = {
   queue: string[];
@@ -23,7 +23,7 @@ export function emptyQueueSession(): QueueSession {
     currentId: null,
     currentIndex: -1,
     shuffle: false,
-    repeatMode: 'off',
+    repeatMode: "off",
   };
 }
 
@@ -36,7 +36,7 @@ export function withRepeatMode(session: QueueSession, repeatMode: RepeatMode): Q
 }
 
 export type GoToResult = {
-  kind: 'goTo';
+  kind: "goTo";
   session: QueueSession;
   autoPlay: boolean;
 };
@@ -48,7 +48,7 @@ export function goToIndex(
 ): GoToResult | null {
   if (index < 0 || index >= session.queue.length) return null;
   return {
-    kind: 'goTo',
+    kind: "goTo",
     session: {
       ...session,
       currentIndex: index,
@@ -58,7 +58,7 @@ export function goToIndex(
   };
 }
 
-export type AdvanceResult = GoToResult | { kind: 'pause' };
+export type AdvanceResult = GoToResult | { kind: "pause" };
 
 export function advanceNext(session: QueueSession): AdvanceResult {
   const modeForAdvance = repeatModeForManualAdvance(session.repeatMode);
@@ -67,20 +67,20 @@ export function advanceNext(session: QueueSession): AdvanceResult {
     shuffle: session.shuffle,
   });
   if (nextIdx == null || nextIdx === session.currentIndex) {
-    return { kind: 'pause' };
+    return { kind: "pause" };
   }
   return goToIndex(session, nextIdx, true)!;
 }
 
-export type PrevResult = GoToResult | { kind: 'seekZero' };
+export type PrevResult = GoToResult | { kind: "seekZero" };
 
 export function advancePrev(session: QueueSession, currentTime: number): PrevResult {
-  if (currentTime > 3) return { kind: 'seekZero' };
+  if (currentTime > 3) return { kind: "seekZero" };
   const modeForAdvance = repeatModeForManualAdvance(session.repeatMode);
   const prevIdx = prevIndex(session.currentIndex, session.queue.length, {
     repeatMode: modeForAdvance,
   });
-  if (prevIdx == null) return { kind: 'seekZero' };
+  if (prevIdx == null) return { kind: "seekZero" };
   return goToIndex(session, prevIdx, true)!;
 }
 

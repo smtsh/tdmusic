@@ -1,6 +1,6 @@
-import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { Component, type ErrorInfo, type ReactNode } from "react";
 
-import { handleChunkLoadFailure, isChunkLoadError } from '@/lib/spaUpdateNotice';
+import { handleChunkLoadFailure, isChunkLoadError } from "@/lib/spaUpdateNotice";
 
 type Props = { children: ReactNode };
 type State = { hasError: boolean };

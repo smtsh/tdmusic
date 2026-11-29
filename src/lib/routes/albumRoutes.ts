@@ -1,4 +1,4 @@
-import { decodeRouteParam } from './routeParams';
+import { decodeRouteParam } from "./routeParams";
 
 export type AlbumGroup<T> = {
   name: string;

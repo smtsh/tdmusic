@@ -1,5 +1,5 @@
-import type { NormalizedPlaylist } from '../catalog/normalizeCatalog';
-import { decodeRouteParam } from './routeParams';
+import type { NormalizedPlaylist } from "../catalog/normalizeCatalog";
+import { decodeRouteParam } from "./routeParams";
 
 export function playlistPath(id: string): string {
   return `/playlists/${encodeURIComponent(id)}`;

@@ -2,35 +2,35 @@
 let unavailable = false;
 
 const STORAGE_ERROR_NAMES = new Set([
-  'OpenFailedError',
-  'MissingAPIError',
-  'DatabaseClosedError',
-  'InvalidStateError',
-  'UnknownError',
-  'QuotaExceededError',
-  'SecurityError',
-  'UnsupportedError',
-  'MusicCacheUnavailableError',
+  "OpenFailedError",
+  "MissingAPIError",
+  "DatabaseClosedError",
+  "InvalidStateError",
+  "UnknownError",
+  "QuotaExceededError",
+  "SecurityError",
+  "UnsupportedError",
+  "MusicCacheUnavailableError",
 ]);
 
 function errorName(error: unknown): string | undefined {
-  if (error && typeof error === 'object' && 'name' in error) {
+  if (error && typeof error === "object" && "name" in error) {
     const name = (error as { name: unknown }).name;
-    if (typeof name === 'string') return name;
+    if (typeof name === "string") return name;
   }
   return undefined;
 }
 
 function nestedStorageErrors(error: object): unknown[] {
   const nested: unknown[] = [];
-  if ('inner' in error) nested.push(error.inner);
+  if ("inner" in error) nested.push(error.inner);
   // Dexie BulkError wraps the IndexedDB failure (for example UnknownError) in `failures`.
-  if ('failures' in error && Array.isArray(error.failures)) nested.push(...error.failures);
+  if ("failures" in error && Array.isArray(error.failures)) nested.push(...error.failures);
   return nested;
 }
 
 function hasStorageCause(error: unknown, seen: Set<unknown>): boolean {
-  if (!error || typeof error !== 'object') return false;
+  if (!error || typeof error !== "object") return false;
   if (seen.has(error)) return false;
   seen.add(error);
   const name = errorName(error);
@@ -52,8 +52,8 @@ export function markMusicCacheUnavailable(): void {
 }
 
 export function musicCacheUnavailableError(): Error {
-  return Object.assign(new Error('Music cache unavailable'), {
-    name: 'MusicCacheUnavailableError',
+  return Object.assign(new Error("Music cache unavailable"), {
+    name: "MusicCacheUnavailableError",
   });
 }
 

@@ -1,10 +1,10 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 
 import {
   readStoredConfigUrl,
   writeStoredConfigUrl,
   resolveConfigUrl,
-} from '@/lib/catalog/configUrl';
+} from "@/lib/catalog/configUrl";
 
 type SettingsState = {
   configUrl: string;

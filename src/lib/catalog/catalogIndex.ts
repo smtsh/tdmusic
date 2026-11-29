@@ -1,6 +1,6 @@
-import { resolveDisplayAlbum, resolveDisplayArtist } from '@/lib/catalog/displayLabels';
-import { mergeTrackDisplay } from '@/lib/catalog/mergeTrackMeta';
-import type { MusicTrack } from '@/lib/catalog/normalizeCatalog';
+import { resolveDisplayAlbum, resolveDisplayArtist } from "@/lib/catalog/displayLabels";
+import { mergeTrackDisplay } from "@/lib/catalog/mergeTrackMeta";
+import type { MusicTrack } from "@/lib/catalog/normalizeCatalog";
 
 export type DisplayTrack = MusicTrack & {
   displayTitle: string;

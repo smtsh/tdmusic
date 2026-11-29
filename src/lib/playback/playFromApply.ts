@@ -1,5 +1,5 @@
-import { shuffleFromCurrent } from './playerLogic';
-import type { QueueSession } from './queueSession';
+import { shuffleFromCurrent } from "./playerLogic";
+import type { QueueSession } from "./queueSession";
 
 export function applyPlayFromReset(session: QueueSession): QueueSession {
   return { ...session, queue: [], originalQueue: [] };

@@ -1,15 +1,15 @@
-import Alert from '@mui/material/Alert';
-import Container from '@mui/material/Container';
-import LinearProgress from '@mui/material/LinearProgress';
-import Typography from '@mui/material/Typography';
-import { useTranslation } from 'react-i18next';
+import Alert from "@mui/material/Alert";
+import Container from "@mui/material/Container";
+import LinearProgress from "@mui/material/LinearProgress";
+import Typography from "@mui/material/Typography";
+import { useTranslation } from "react-i18next";
 
-import { PlayAllButtons } from '@/components/PlayAllButtons';
-import { TrackList } from '@/components/TrackList';
-import { useTrackListPlayback } from '@/hooks/useTrackListPlayback';
-import { findArtistGroup } from '@/lib/routes/artistRoutes';
-import { selectArtists, useCatalogStore } from '@/stores/catalog';
-import type { DisplayTrack } from '@/lib/catalog/catalogIndex';
+import { PlayAllButtons } from "@/components/PlayAllButtons";
+import { TrackList } from "@/components/TrackList";
+import { useTrackListPlayback } from "@/hooks/useTrackListPlayback";
+import { findArtistGroup } from "@/lib/routes/artistRoutes";
+import { selectArtists, useCatalogStore } from "@/stores/catalog";
+import type { DisplayTrack } from "@/lib/catalog/catalogIndex";
 
 export function ArtistTracksPage({ artistName }: { artistName: string }) {
   const { t } = useTranslation();
@@ -37,12 +37,12 @@ export function ArtistTracksPage({ artistName }: { artistName: string }) {
   return (
     <Container maxWidth={false} className="page">
       <Typography color="text.secondary" sx={{ mb: 2 }}>
-        {t('artist.allMusic')}
+        {t("artist.allMusic")}
       </Typography>
 
       {!loading && !artist ? (
         <Alert severity="warning" sx={{ mb: 2 }}>
-          {t('artist.notFound')}
+          {t("artist.notFound")}
         </Alert>
       ) : null}
 

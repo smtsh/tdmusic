@@ -1,26 +1,26 @@
-import { useState, type KeyboardEvent } from 'react';
-import { Link } from '@tanstack/react-router';
-import Box from '@mui/material/Box';
-import Chip from '@mui/material/Chip';
-import Container from '@mui/material/Container';
-import InputAdornment from '@mui/material/InputAdornment';
-import List from '@mui/material/List';
-import TextField from '@mui/material/TextField';
-import Typography from '@mui/material/Typography';
-import SearchIcon from '@mui/icons-material/Search';
-import { useTranslation } from 'react-i18next';
+import { useState, type KeyboardEvent } from "react";
+import { Link } from "@tanstack/react-router";
+import Box from "@mui/material/Box";
+import Chip from "@mui/material/Chip";
+import Container from "@mui/material/Container";
+import InputAdornment from "@mui/material/InputAdornment";
+import List from "@mui/material/List";
+import TextField from "@mui/material/TextField";
+import Typography from "@mui/material/Typography";
+import SearchIcon from "@mui/icons-material/Search";
+import { useTranslation } from "react-i18next";
 
-import { TrackListItem } from '@/components/TrackListItem';
-import { useTrackListPlayback } from '@/hooks/useTrackListPlayback';
-import { localizeAlbumName, localizeArtistName } from '@/lib/catalog/displayLabels';
-import { albumPath } from '@/lib/routes/albumRoutes';
-import { artistAlbumsPath } from '@/lib/routes/artistRoutes';
-import { pushSearchHistory, readSearchHistory } from '@/lib/searchHistory';
-import { selectTracks, useCatalogStore } from '@/stores/catalog';
+import { TrackListItem } from "@/components/TrackListItem";
+import { useTrackListPlayback } from "@/hooks/useTrackListPlayback";
+import { localizeAlbumName, localizeArtistName } from "@/lib/catalog/displayLabels";
+import { albumPath } from "@/lib/routes/albumRoutes";
+import { artistAlbumsPath } from "@/lib/routes/artistRoutes";
+import { pushSearchHistory, readSearchHistory } from "@/lib/searchHistory";
+import { selectTracks, useCatalogStore } from "@/stores/catalog";
 
 export function SearchPage() {
   const { t } = useTranslation();
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
   const [history, setHistory] = useState<string[]>(() => readSearchHistory());
   const tracks = useCatalogStore(selectTracks);
   const search = useCatalogStore((s) => s.search);
@@ -42,7 +42,7 @@ export function SearchPage() {
   }
 
   function onSearchKeydown(event: KeyboardEvent<HTMLInputElement>) {
-    if (event.key !== 'Enter') return;
+    if (event.key !== "Enter") return;
     event.preventDefault();
     commitHistory();
   }
@@ -53,7 +53,7 @@ export function SearchPage() {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         onKeyDown={onSearchKeydown}
-        label={t('search.placeholder')}
+        label={t("search.placeholder")}
         fullWidth
         variant="outlined"
         sx={{ mb: 3 }}
@@ -71,7 +71,7 @@ export function SearchPage() {
       {showHistory ? (
         <>
           <Typography variant="subtitle1" sx={{ mb: 1 }}>
-            {t('search.history')}
+            {t("search.history")}
           </Typography>
           <Box sx={{ mb: 2 }}>
             {history.map((term) => (
@@ -90,9 +90,9 @@ export function SearchPage() {
       {query.trim() ? (
         <>
           <Typography variant="subtitle1" sx={{ mb: 1 }}>
-            {t('search.tracks')}
+            {t("search.tracks")}
           </Typography>
-          <List sx={{ bgcolor: 'transparent', mb: 2 }}>
+          <List sx={{ bgcolor: "transparent", mb: 2 }}>
             {results.tracks.map((track) => (
               <TrackListItem
                 key={track.id}
@@ -105,7 +105,7 @@ export function SearchPage() {
           </List>
 
           <Typography variant="subtitle1" sx={{ mb: 1 }}>
-            {t('search.artists')}
+            {t("search.artists")}
           </Typography>
           <Box sx={{ mb: 1 }}>
             {results.artists.map((name) => (
@@ -122,7 +122,7 @@ export function SearchPage() {
           </Box>
 
           <Typography variant="subtitle1" sx={{ mt: 2, mb: 1 }}>
-            {t('search.albums')}
+            {t("search.albums")}
           </Typography>
           <Box>
             {results.albums.map((name) => (

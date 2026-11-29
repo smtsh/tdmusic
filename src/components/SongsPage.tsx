@@ -1,12 +1,12 @@
-import Alert from '@mui/material/Alert';
-import { useTranslation } from 'react-i18next';
+import Alert from "@mui/material/Alert";
+import { useTranslation } from "react-i18next";
 
-import { CatalogPageShell } from '@/components/CatalogPageShell';
-import { PlayAllButtons } from '@/components/PlayAllButtons';
-import { TRACK_ROW_HEIGHT, TrackListItem } from '@/components/TrackListItem';
-import { VirtualRowList } from '@/components/VirtualRowList';
-import { useTrackListPlayback } from '@/hooks/useTrackListPlayback';
-import { selectTracks, useCatalogStore } from '@/stores/catalog';
+import { CatalogPageShell } from "@/components/CatalogPageShell";
+import { PlayAllButtons } from "@/components/PlayAllButtons";
+import { TRACK_ROW_HEIGHT, TrackListItem } from "@/components/TrackListItem";
+import { VirtualRowList } from "@/components/VirtualRowList";
+import { useTrackListPlayback } from "@/hooks/useTrackListPlayback";
+import { selectTracks, useCatalogStore } from "@/stores/catalog";
 
 export function SongsPage() {
   const { t } = useTranslation();
@@ -44,7 +44,7 @@ export function SongsPage() {
             // Messages can repeat (e.g. several duplicate ids); the list is static per load.
             // oxlint-disable-next-line react/no-array-index-key
             <Alert key={i} severity="warning" sx={{ mb: 1 }}>
-              {t('catalog.configError', { message: err })}
+              {t("catalog.configError", { message: err })}
             </Alert>
           ))}
           {tracks.length > 0 ? (

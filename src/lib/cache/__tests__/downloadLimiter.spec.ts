@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from "vitest";
 
 import {
   abortAudioDownloads,
@@ -6,7 +6,7 @@ import {
   resetDownloadLimiterForTests,
   startAudioDownloadJob,
   withAudioDownloadSlot,
-} from '../downloadLimiter';
+} from "../downloadLimiter";
 
 async function flush() {
   await new Promise((resolve) => setTimeout(resolve, 0));
@@ -25,10 +25,10 @@ function createHarness() {
       releases.set(id, resolve);
       rejects.set(id, reject);
       signal.addEventListener(
-        'abort',
+        "abort",
         () => {
           aborted.push(id);
-          reject(new Error('aborted'));
+          reject(new Error("aborted"));
         },
         { once: true },
       );
@@ -40,12 +40,12 @@ function createHarness() {
   return { started, aborted, makeTask, release, fail };
 }
 
-describe('downloadLimiter', () => {
+describe("downloadLimiter", () => {
   beforeEach(() => {
     resetDownloadLimiterForTests();
   });
 
-  it('runs at most three tasks concurrently', async () => {
+  it("runs at most three tasks concurrently", async () => {
     const { started, makeTask, release } = createHarness();
 
     const all = [1, 2, 3, 4].map((id) => withAudioDownloadSlot(makeTask(id)));
@@ -63,15 +63,15 @@ describe('downloadLimiter', () => {
     expect(getDownloadLimiterStatsForTests()).toEqual({ active: 0, pending: 0 });
   });
 
-  it('aborts running normal and low tasks when a high task is created, then restarts them', async () => {
+  it("aborts running normal and low tasks when a high task is created, then restarts them", async () => {
     const { started, aborted, makeTask, release } = createHarness();
 
-    const pNormal = withAudioDownloadSlot(makeTask(1), 'normal');
-    const pLow = withAudioDownloadSlot(makeTask(2), 'low');
+    const pNormal = withAudioDownloadSlot(makeTask(1), "normal");
+    const pLow = withAudioDownloadSlot(makeTask(2), "low");
     await flush();
     expect(started).toEqual([1]);
 
-    const pHigh = withAudioDownloadSlot(makeTask(3), 'high');
+    const pHigh = withAudioDownloadSlot(makeTask(3), "high");
     await flush();
     expect(aborted).toEqual([1]);
     expect(started).toEqual([1, 3]);
@@ -88,14 +88,14 @@ describe('downloadLimiter', () => {
     await Promise.all([pNormal, pLow, pHigh]);
   });
 
-  it('aborts running low tasks when a normal task is created', async () => {
+  it("aborts running low tasks when a normal task is created", async () => {
     const { started, aborted, makeTask, release } = createHarness();
 
-    const lows = [1, 2].map((id) => withAudioDownloadSlot(makeTask(id), 'low'));
+    const lows = [1, 2].map((id) => withAudioDownloadSlot(makeTask(id), "low"));
     await flush();
     expect(started).toEqual([1, 2]);
 
-    const pNormal = withAudioDownloadSlot(makeTask(3), 'normal');
+    const pNormal = withAudioDownloadSlot(makeTask(3), "normal");
     await flush();
     expect(aborted).toEqual([1, 2]);
     expect(started).toEqual([1, 2, 3]);
@@ -110,14 +110,14 @@ describe('downloadLimiter', () => {
     await Promise.all([...lows, pNormal]);
   });
 
-  it('restarts preempted tasks before same-priority tasks queued after them', async () => {
+  it("restarts preempted tasks before same-priority tasks queued after them", async () => {
     const { started, makeTask, release } = createHarness();
 
-    const lows = [1, 2, 3, 4].map((id) => withAudioDownloadSlot(makeTask(id), 'low'));
+    const lows = [1, 2, 3, 4].map((id) => withAudioDownloadSlot(makeTask(id), "low"));
     await flush();
     expect(started).toEqual([1, 2, 3]);
 
-    const pHigh = withAudioDownloadSlot(makeTask(5), 'high');
+    const pHigh = withAudioDownloadSlot(makeTask(5), "high");
     await flush();
     expect(started).toEqual([1, 2, 3, 5]);
 
@@ -133,13 +133,13 @@ describe('downloadLimiter', () => {
     await Promise.all([...lows, pHigh]);
   });
 
-  it('starts a waiting high-priority task before waiting lower ones', async () => {
+  it("starts a waiting high-priority task before waiting lower ones", async () => {
     const { started, makeTask, release } = createHarness();
 
-    const highs = [1, 2, 3].map((id) => withAudioDownloadSlot(makeTask(id), 'high'));
-    const pLow = withAudioDownloadSlot(makeTask(4), 'low');
-    const pNormal = withAudioDownloadSlot(makeTask(5), 'normal');
-    const pHigh = withAudioDownloadSlot(makeTask(6), 'high');
+    const highs = [1, 2, 3].map((id) => withAudioDownloadSlot(makeTask(id), "high"));
+    const pLow = withAudioDownloadSlot(makeTask(4), "low");
+    const pNormal = withAudioDownloadSlot(makeTask(5), "normal");
+    const pHigh = withAudioDownloadSlot(makeTask(6), "high");
     await flush();
     expect(started).toEqual([1, 2, 3]);
 
@@ -159,13 +159,13 @@ describe('downloadLimiter', () => {
     await Promise.all([...highs, pLow, pNormal, pHigh]);
   });
 
-  it('does not start a new lower task while a higher one is running, even with idle slots', async () => {
+  it("does not start a new lower task while a higher one is running, even with idle slots", async () => {
     const { started, makeTask, release } = createHarness();
 
-    const pHigh = withAudioDownloadSlot(makeTask(1), 'high');
+    const pHigh = withAudioDownloadSlot(makeTask(1), "high");
     await flush();
 
-    const pNormal = withAudioDownloadSlot(makeTask(2), 'normal');
+    const pNormal = withAudioDownloadSlot(makeTask(2), "normal");
     await flush();
     expect(started).toEqual([1]);
     expect(getDownloadLimiterStatsForTests()).toEqual({ active: 1, pending: 1 });
@@ -178,15 +178,15 @@ describe('downloadLimiter', () => {
     await Promise.all([pHigh, pNormal]);
   });
 
-  it('raises a waiting task so it preempts and starts', async () => {
+  it("raises a waiting task so it preempts and starts", async () => {
     const { started, aborted, makeTask, release } = createHarness();
 
-    const pNormal = withAudioDownloadSlot(makeTask(1), 'normal');
-    const lowJob = startAudioDownloadJob(makeTask(2), 'low');
+    const pNormal = withAudioDownloadSlot(makeTask(1), "normal");
+    const lowJob = startAudioDownloadJob(makeTask(2), "low");
     await flush();
     expect(started).toEqual([1]);
 
-    lowJob.raisePriority('high');
+    lowJob.raisePriority("high");
     await flush();
     expect(aborted).toEqual([1]);
     expect(started).toEqual([1, 2]);
@@ -199,15 +199,15 @@ describe('downloadLimiter', () => {
     await Promise.all([pNormal, lowJob.done]);
   });
 
-  it('raises a running task without restarting it and preempts tasks now below it', async () => {
+  it("raises a running task without restarting it and preempts tasks now below it", async () => {
     const { started, aborted, makeTask, release } = createHarness();
 
-    const lowJob = startAudioDownloadJob(makeTask(1), 'low');
-    const pOtherLow = withAudioDownloadSlot(makeTask(2), 'low');
+    const lowJob = startAudioDownloadJob(makeTask(1), "low");
+    const pOtherLow = withAudioDownloadSlot(makeTask(2), "low");
     await flush();
     expect(started).toEqual([1, 2]);
 
-    lowJob.raisePriority('normal');
+    lowJob.raisePriority("normal");
     await flush();
     expect(aborted).toEqual([2]);
     expect(started).toEqual([1, 2]);
@@ -220,13 +220,13 @@ describe('downloadLimiter', () => {
     await Promise.all([lowJob.done, pOtherLow]);
   });
 
-  it('ignores a raise to an equal or lower priority', async () => {
+  it("ignores a raise to an equal or lower priority", async () => {
     const { started, aborted, makeTask, release } = createHarness();
 
-    const highJob = startAudioDownloadJob(makeTask(1), 'high');
+    const highJob = startAudioDownloadJob(makeTask(1), "high");
     await flush();
-    highJob.raisePriority('low');
-    const pNormal = withAudioDownloadSlot(makeTask(2), 'normal');
+    highJob.raisePriority("low");
+    const pNormal = withAudioDownloadSlot(makeTask(2), "normal");
     await flush();
     expect(aborted).toEqual([]);
     expect(started).toEqual([1]);
@@ -237,27 +237,27 @@ describe('downloadLimiter', () => {
     await Promise.all([highJob.done, pNormal]);
   });
 
-  it('rejects with the task error when the failure is not a preemption', async () => {
+  it("rejects with the task error when the failure is not a preemption", async () => {
     const { makeTask, fail } = createHarness();
 
-    const p = withAudioDownloadSlot(makeTask(1), 'low');
+    const p = withAudioDownloadSlot(makeTask(1), "low");
     await flush();
-    fail(1, new Error('boom'));
+    fail(1, new Error("boom"));
 
-    await expect(p).rejects.toThrow('boom');
+    await expect(p).rejects.toThrow("boom");
     expect(getDownloadLimiterStatsForTests()).toEqual({ active: 0, pending: 0 });
   });
 
-  it('aborts only normal downloads and does not restart them', async () => {
+  it("aborts only normal downloads and does not restart them", async () => {
     const { started, aborted, makeTask, release } = createHarness();
 
-    const high = withAudioDownloadSlot(makeTask(1), 'high');
-    const normalWaiting = withAudioDownloadSlot(makeTask(2), 'normal');
+    const high = withAudioDownloadSlot(makeTask(1), "high");
+    const normalWaiting = withAudioDownloadSlot(makeTask(2), "normal");
     await flush();
     expect(started).toEqual([1]);
 
     const waitingResult = expect(normalWaiting).rejects.toThrow(/abort/i);
-    abortAudioDownloads('normal');
+    abortAudioDownloads("normal");
     await waitingResult;
     expect(aborted).toEqual([]);
     expect(started).toEqual([1]);
@@ -265,18 +265,18 @@ describe('downloadLimiter', () => {
     release(1);
     await high;
 
-    const running = [3, 4, 5].map((id) => withAudioDownloadSlot(makeTask(id), 'normal'));
+    const running = [3, 4, 5].map((id) => withAudioDownloadSlot(makeTask(id), "normal"));
     await flush();
-    const pending = withAudioDownloadSlot(makeTask(6), 'normal');
-    const low = withAudioDownloadSlot(makeTask(7), 'low');
+    const pending = withAudioDownloadSlot(makeTask(6), "normal");
+    const low = withAudioDownloadSlot(makeTask(7), "low");
     await flush();
     expect(started).toEqual([1, 3, 4, 5]);
 
     const dropped = [
       expect(pending).rejects.toThrow(/abort/i),
-      ...running.map((job) => expect(job).rejects.toThrow('aborted')),
+      ...running.map((job) => expect(job).rejects.toThrow("aborted")),
     ];
-    abortAudioDownloads('normal');
+    abortAudioDownloads("normal");
     await flush();
     await Promise.all(dropped);
 
@@ -289,10 +289,10 @@ describe('downloadLimiter', () => {
     expect(getDownloadLimiterStatsForTests()).toEqual({ active: 0, pending: 0 });
   });
 
-  it('keeps FIFO order among same-priority waiters', async () => {
+  it("keeps FIFO order among same-priority waiters", async () => {
     const { started, makeTask, release } = createHarness();
 
-    const all = [1, 2, 3, 4, 5].map((id) => withAudioDownloadSlot(makeTask(id), 'high'));
+    const all = [1, 2, 3, 4, 5].map((id) => withAudioDownloadSlot(makeTask(id), "high"));
     await flush();
     expect(started).toEqual([1, 2, 3]);
 

@@ -3,7 +3,7 @@ export function confirmUnloadIfPlaying(event: BeforeUnloadEvent, playing: boolea
   if (!playing) return;
   event.preventDefault();
   // Chromium still requires a non-empty returnValue to show the leave dialog.
-  event.returnValue = '';
+  event.returnValue = "";
 }
 
 /** Subscribe to `beforeunload` while `getPlaying()` is true; returns unsubscribe. */
@@ -12,8 +12,8 @@ export function bindUnloadConfirm(getPlaying: () => boolean): () => void {
     confirmUnloadIfPlaying(event, getPlaying());
   }
 
-  window.addEventListener('beforeunload', onBeforeUnload);
+  window.addEventListener("beforeunload", onBeforeUnload);
   return () => {
-    window.removeEventListener('beforeunload', onBeforeUnload);
+    window.removeEventListener("beforeunload", onBeforeUnload);
   };
 }

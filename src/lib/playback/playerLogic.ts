@@ -1,8 +1,8 @@
-export type RepeatMode = 'off' | 'all' | 'one';
+export type RepeatMode = "off" | "all" | "one";
 
 /** Manual next/prev/skip leave the current track even when repeat is one. */
 export function repeatModeForManualAdvance(repeatMode: RepeatMode): RepeatMode {
-  return repeatMode === 'one' ? 'off' : repeatMode;
+  return repeatMode === "one" ? "off" : repeatMode;
 }
 
 export function nextIndex(
@@ -11,12 +11,12 @@ export function nextIndex(
   options: { repeatMode: RepeatMode; shuffle?: boolean },
 ): number | null {
   if (queueLength <= 0) return null;
-  if (options.repeatMode === 'one') return currentIndex;
+  if (options.repeatMode === "one") return currentIndex;
 
   // Shuffle reorders the queue up front; next always walks that order linearly.
   const next = currentIndex + 1;
   if (next < queueLength) return next;
-  return options.repeatMode === 'all' ? 0 : null;
+  return options.repeatMode === "all" ? 0 : null;
 }
 
 export function prevIndex(
@@ -25,10 +25,10 @@ export function prevIndex(
   options: { repeatMode: RepeatMode },
 ): number | null {
   if (queueLength <= 0) return null;
-  if (options.repeatMode === 'one') return currentIndex;
+  if (options.repeatMode === "one") return currentIndex;
   const prev = currentIndex - 1;
   if (prev >= 0) return prev;
-  return options.repeatMode === 'all' ? queueLength - 1 : null;
+  return options.repeatMode === "all" ? queueLength - 1 : null;
 }
 
 /** Fisher–Yates shuffle of a copy. */
@@ -153,13 +153,13 @@ export function upcomingQueueIds(
   const { count, repeatMode } = options;
   if (count <= 0 || queue.length === 0) return [];
   if (currentIndex < 0 || currentIndex >= queue.length) return [];
-  if (repeatMode === 'one') return [];
+  if (repeatMode === "one") return [];
 
   const result: string[] = [];
   let i = currentIndex + 1;
   while (result.length < count) {
     if (i >= queue.length) {
-      if (repeatMode !== 'all') break;
+      if (repeatMode !== "all") break;
       i = 0;
     }
     if (i === currentIndex) break;

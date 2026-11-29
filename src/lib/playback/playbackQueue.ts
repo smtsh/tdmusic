@@ -10,7 +10,7 @@ export {
   type GoToResult,
   type AdvanceResult,
   type PrevResult,
-} from './queueSession';
+} from "./queueSession";
 
 export {
   playNext,
@@ -20,13 +20,13 @@ export {
   clearQueue,
   type EnqueueResult,
   type RemoveAtResult,
-} from './queueMutations';
+} from "./queueMutations";
 
-export { clickTrack, moveToNext, type TrackClickResult } from './trackClick';
+export { clickTrack, moveToNext, type TrackClickResult } from "./trackClick";
 
 export {
   applyPlayFromReset,
   applyPlayFromHead,
   applyPlayFromChunk,
   applyPlayFromDone,
-} from './playFromApply';
+} from "./playFromApply";

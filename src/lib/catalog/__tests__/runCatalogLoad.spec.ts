@@ -1,12 +1,14 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from "vitest";
 
-import { runCatalogLoad } from '../runCatalogLoad';
+import { runCatalogLoad } from "../runCatalogLoad";
 
 function ports() {
   return {
-    loadConfigsJson: vi.fn<() => Promise<unknown>>(async () => ({
-      songs: [{ id: 'a', url: '/a.mp3' }],
-    })),
+    loadConfigsJson: vi.fn<() => Promise<unknown>>(() =>
+      Promise.resolve({
+        songs: [{ id: "a", url: "/a.mp3" }],
+      }),
+    ),
     beginLoad: vi.fn<() => void>(),
     applyNormalized: vi.fn<(value: unknown) => void>(),
     failLoad: vi.fn<(message: string) => void>(),
@@ -16,8 +18,8 @@ function ports() {
   };
 }
 
-describe('runCatalogLoad', () => {
-  it('fetches, normalizes, applies, and schedules enrich', async () => {
+describe("runCatalogLoad", () => {
+  it("fetches, normalizes, applies, and schedules enrich", async () => {
     const p = ports();
     await runCatalogLoad(p);
 
@@ -25,7 +27,7 @@ describe('runCatalogLoad', () => {
     expect(p.clearEnrichQueue).toHaveBeenCalledOnce();
     expect(p.loadConfigsJson).toHaveBeenCalledOnce();
     expect(p.applyNormalized).toHaveBeenCalledWith({
-      tracks: [expect.objectContaining({ id: 'a', url: '/a.mp3' })],
+      tracks: [expect.objectContaining({ id: "a", url: "/a.mp3" })],
       playlists: [],
       errors: [],
     });
@@ -34,14 +36,14 @@ describe('runCatalogLoad', () => {
     expect(p.finishLoad).toHaveBeenCalledOnce();
   });
 
-  it('records a load error without applying a catalog', async () => {
+  it("records a load error without applying a catalog", async () => {
     const p = ports();
-    p.loadConfigsJson.mockRejectedValue(new Error('offline'));
+    p.loadConfigsJson.mockRejectedValue(new Error("offline"));
     await runCatalogLoad(p);
 
     expect(p.applyNormalized).not.toHaveBeenCalled();
     expect(p.scheduleEnrichment).not.toHaveBeenCalled();
-    expect(p.failLoad).toHaveBeenCalledWith('offline');
+    expect(p.failLoad).toHaveBeenCalledWith("offline");
     expect(p.finishLoad).toHaveBeenCalledOnce();
   });
 });

@@ -1,7 +1,7 @@
-import { getItem, removeItem, setItem, type ClientStorage } from '../clientStorage';
+import { getItem, removeItem, setItem, type ClientStorage } from "../clientStorage";
 
-export const CONFIG_URL_KEY = 'tdmusic.configUrl';
-export const DEFAULT_CONFIG_URL = '/sample/configs.json';
+export const CONFIG_URL_KEY = "tdmusic.configUrl";
+export const DEFAULT_CONFIG_URL = "/sample/configs.json";
 
 export function resolveConfigUrl(storage: ClientStorage = localStorage): string {
   const raw = getItem(CONFIG_URL_KEY, storage);
@@ -11,7 +11,7 @@ export function resolveConfigUrl(storage: ClientStorage = localStorage): string 
 }
 
 export function readStoredConfigUrl(storage: ClientStorage = localStorage): string {
-  return getItem(CONFIG_URL_KEY, storage)?.trim() ?? '';
+  return getItem(CONFIG_URL_KEY, storage)?.trim() ?? "";
 }
 
 export function writeStoredConfigUrl(value: string, storage: ClientStorage = localStorage): void {

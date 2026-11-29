@@ -1,5 +1,5 @@
-import { isPlayablePath } from '../paths';
-import { ensureTrackCached } from './cacheIngest';
+import { isPlayablePath } from "../paths";
+import { ensureTrackCached } from "./cacheIngest";
 import {
   clearDownloadQueue,
   deleteDownloadQueueEntry,
@@ -7,7 +7,7 @@ import {
   listDownloadQueue,
   putDownloadQueueEntries,
   type DownloadQueueEntry,
-} from './cacheStore';
+} from "./cacheStore";
 
 export type ManualDownloadTrackRef = { id: string; url: string };
 
@@ -48,7 +48,7 @@ function finish(entry: DownloadQueueEntry) {
 function start(entry: DownloadQueueEntry) {
   const gen = generation;
   inFlight.add(entry.sourceUrl);
-  ensureTrackCached(entry.sourceUrl, entry.id, { priority: 'low' }).then(
+  ensureTrackCached(entry.sourceUrl, entry.id, { priority: "low" }).then(
     () => {
       if (gen !== generation) return;
       hooks.onCached?.(entry.id);

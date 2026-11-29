@@ -1,23 +1,23 @@
-import type { SvgIconComponent } from '@mui/icons-material';
-import CloudOffOutlinedIcon from '@mui/icons-material/CloudOffOutlined';
-import LockPersonOutlinedIcon from '@mui/icons-material/LockPersonOutlined';
-import WifiOffOutlinedIcon from '@mui/icons-material/WifiOffOutlined';
-import { Link } from '@tanstack/react-router';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import Container from '@mui/material/Container';
-import Grid from '@mui/material/Grid';
-import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
-import { useTranslation } from 'react-i18next';
+import type { SvgIconComponent } from "@mui/icons-material";
+import CloudOffOutlinedIcon from "@mui/icons-material/CloudOffOutlined";
+import LockPersonOutlinedIcon from "@mui/icons-material/LockPersonOutlined";
+import WifiOffOutlinedIcon from "@mui/icons-material/WifiOffOutlined";
+import { Link } from "@tanstack/react-router";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Container from "@mui/material/Container";
+import Grid from "@mui/material/Grid";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
+import { useTranslation } from "react-i18next";
 
-import brandIconUrl from '@/assets/brand-icon.png';
-import { ConfigJsonSample } from '@/components/ConfigJsonSample';
+import brandIconUrl from "@/assets/brand-icon.png";
+import { ConfigJsonSample } from "@/components/ConfigJsonSample";
 
 const FEATURES: { icon: SvgIconComponent; key: string }[] = [
-  { icon: CloudOffOutlinedIcon, key: 'noServer' },
-  { icon: LockPersonOutlinedIcon, key: 'yourData' },
-  { icon: WifiOffOutlinedIcon, key: 'offline' },
+  { icon: CloudOffOutlinedIcon, key: "noServer" },
+  { icon: LockPersonOutlinedIcon, key: "yourData" },
+  { icon: WifiOffOutlinedIcon, key: "offline" },
 ];
 
 export function HomePage() {
@@ -28,40 +28,40 @@ export function HomePage() {
       <Box
         sx={{
           mb: 4,
-          animation: 'td-album-rise 0.5s ease',
-          '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
+          animation: "td-album-rise 0.5s ease",
+          "@media (prefers-reduced-motion: reduce)": { animation: "none" },
         }}
       >
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', mb: 1 }}>
+        <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", mb: 1 }}>
           <Box
             component="img"
             src={brandIconUrl}
             width={32}
             height={32}
             alt=""
-            sx={{ display: 'block', borderRadius: 'var(--td-radius-md)' }}
+            sx={{ display: "block", borderRadius: "var(--td-radius-md)" }}
           />
           <Typography variant="overline" component="p" color="secondary" sx={{ fontWeight: 600 }}>
-            {t('home.eyebrow')}
+            {t("home.eyebrow")}
           </Typography>
         </Stack>
         <Typography
           variant="h4"
           component="h1"
-          sx={{ fontWeight: 600, mb: 1.5, fontSize: { xs: '1.75rem', sm: '2.125rem' } }}
+          sx={{ fontWeight: 600, mb: 1.5, fontSize: { xs: "1.75rem", sm: "2.125rem" } }}
         >
-          {t('home.title')}
+          {t("home.title")}
         </Typography>
-        <Typography variant="body1" color="text.secondary" sx={{ maxWidth: '62ch' }}>
-          {t('home.lead')}
+        <Typography variant="body1" color="text.secondary" sx={{ maxWidth: "62ch" }}>
+          {t("home.lead")}
         </Typography>
       </Box>
 
       <ConfigJsonSample />
 
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mt: 4, mb: 6 }}>
+      <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ mt: 4, mb: 6 }}>
         <Button component={Link} to="/music" color="secondary" variant="contained" size="large">
-          {t('home.cta')}
+          {t("home.cta")}
         </Button>
         <Button
           component={Link}
@@ -70,7 +70,7 @@ export function HomePage() {
           variant="outlined"
           size="large"
         >
-          {t('home.writeConfig')}
+          {t("home.writeConfig")}
         </Button>
       </Stack>
 

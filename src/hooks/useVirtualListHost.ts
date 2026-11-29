@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 
 /** ResizeObserver height (and optional width) for virtual list hosts. */
 export function useVirtualListHost(options?: { observeWidth?: boolean }) {
@@ -16,7 +16,7 @@ export function useVirtualListHost(options?: { observeWidth?: boolean }) {
     };
     update();
 
-    if (typeof ResizeObserver === 'undefined') return;
+    if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(() => {
       update();
     });

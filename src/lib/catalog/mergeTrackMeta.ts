@@ -1,5 +1,5 @@
-import type { MusicTrack } from './normalizeCatalog';
-import { titleFromPath } from '../titleFromPath';
+import type { MusicTrack } from "./normalizeCatalog";
+import { titleFromPath } from "../titleFromPath";
 
 export type ParsedAudioMeta = {
   title?: string;
@@ -17,7 +17,7 @@ export type DisplayFields = {
 
 /** Config fields win; extracted values fill gaps; url filename is last title fallback. */
 export function mergeTrackDisplay(
-  track: Pick<MusicTrack, 'url' | 'title' | 'artist' | 'album' | 'cover'>,
+  track: Pick<MusicTrack, "url" | "title" | "artist" | "album" | "cover">,
   parsed: ParsedAudioMeta | null | undefined,
 ): DisplayFields {
   const fromPath = titleFromPath(track.url);

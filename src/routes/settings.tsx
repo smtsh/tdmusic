@@ -1,29 +1,29 @@
-import { useEffect, useState } from 'react';
-import { createFileRoute, Link } from '@tanstack/react-router';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import Container from '@mui/material/Container';
-import Dialog from '@mui/material/Dialog';
-import DialogActions from '@mui/material/DialogActions';
-import DialogContent from '@mui/material/DialogContent';
-import DialogTitle from '@mui/material/DialogTitle';
-import Divider from '@mui/material/Divider';
-import Snackbar from '@mui/material/Snackbar';
-import TextField from '@mui/material/TextField';
-import Typography from '@mui/material/Typography';
-import { useTranslation } from 'react-i18next';
+import { useEffect, useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Container from "@mui/material/Container";
+import Dialog from "@mui/material/Dialog";
+import DialogActions from "@mui/material/DialogActions";
+import DialogContent from "@mui/material/DialogContent";
+import DialogTitle from "@mui/material/DialogTitle";
+import Divider from "@mui/material/Divider";
+import Snackbar from "@mui/material/Snackbar";
+import TextField from "@mui/material/TextField";
+import Typography from "@mui/material/Typography";
+import { useTranslation } from "react-i18next";
 
-import { getMusicCacheSizeBytes } from '@/lib/cache/musicCache';
+import { getMusicCacheSizeBytes } from "@/lib/cache/musicCache";
 import {
   clearMusicCachesAndRefresh,
   loadCatalogAndHydratePlayer,
-} from '@/lib/catalog/catalogBootstrap';
-import { clearCachedConfigs } from '@/lib/catalog/loadConfigs';
-import { formatBytes } from '@/lib/formatBytes';
-import { usePlayerStore } from '@/stores/player';
-import { useSettingsStore } from '@/stores/settings';
+} from "@/lib/catalog/catalogBootstrap";
+import { clearCachedConfigs } from "@/lib/catalog/loadConfigs";
+import { formatBytes } from "@/lib/formatBytes";
+import { usePlayerStore } from "@/stores/player";
+import { useSettingsStore } from "@/stores/settings";
 
-export const Route = createFileRoute('/settings')({
+export const Route = createFileRoute("/settings")({
   component: SettingsPage,
 });
 
@@ -38,19 +38,19 @@ function SettingsPage() {
   const [confirmClearOpen, setConfirmClearOpen] = useState(false);
   const [confirmClearConfigsOpen, setConfirmClearConfigsOpen] = useState(false);
   const [cacheSizeBytes, setCacheSizeBytes] = useState<number | null>(null);
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState("");
 
   async function save() {
     saveConfigUrl(draftUrl);
     await loadCatalogAndHydratePlayer();
-    setMessage(t('settings.saved'));
+    setMessage(t("settings.saved"));
   }
 
   function confirmClearConfigsCache() {
     setConfirmClearConfigsOpen(false);
     clearCachedConfigs();
     clearNowPlaying();
-    setMessage(t('settings.configsCacheCleared'));
+    setMessage(t("settings.configsCacheCleared"));
   }
 
   async function refreshCacheSize() {
@@ -63,7 +63,7 @@ function SettingsPage() {
     try {
       await clearMusicCachesAndRefresh();
       await refreshCacheSize();
-      setMessage(t('settings.cacheCleared'));
+      setMessage(t("settings.cacheCleared"));
     } finally {
       setClearing(false);
     }
@@ -74,28 +74,28 @@ function SettingsPage() {
   }, []);
 
   const settingSx = {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'flex-start',
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "flex-start",
   } as const;
 
   const hintSx = {
     m: 0,
-    mb: '1lh',
+    mb: "1lh",
   } as const;
 
   return (
     <Container maxWidth={false} className="page-narrow">
       <Box component="section" className="setting" sx={settingSx}>
         <Typography variant="subtitle1" sx={{ mb: 0.5 }}>
-          {t('settings.configUrl')}
+          {t("settings.configUrl")}
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={hintSx}>
-          {t('settings.configUrlHint')}
+          {t("settings.configUrlHint")}
         </Typography>
         <Typography variant="body2" sx={hintSx}>
-          <Box component={Link} to="/config-guides" sx={{ color: 'secondary.main' }}>
-            {t('settings.configGuidesLink')}
+          <Box component={Link} to="/config-guides" sx={{ color: "secondary.main" }}>
+            {t("settings.configGuidesLink")}
           </Box>
         </Typography>
         <TextField
@@ -104,16 +104,16 @@ function SettingsPage() {
           fullWidth
           variant="outlined"
           className="setting-field setting-control"
-          sx={{ width: '100%' }}
+          sx={{ width: "100%" }}
         />
         <Button
           color="primary"
           variant="contained"
           className="setting-control"
-          sx={{ mt: '1lh' }}
+          sx={{ mt: "1lh" }}
           onClick={() => void save()}
         >
-          {t('settings.save')}
+          {t("settings.save")}
         </Button>
       </Box>
 
@@ -121,17 +121,17 @@ function SettingsPage() {
 
       <Box component="section" className="setting" sx={settingSx}>
         <Typography variant="subtitle1" sx={{ mb: 0.5 }}>
-          {t('settings.clearConfigsCache')}
+          {t("settings.clearConfigsCache")}
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={hintSx}>
-          {t('settings.clearConfigsCacheHint')}
+          {t("settings.clearConfigsCacheHint")}
         </Typography>
         <Button
           variant="outlined"
           className="setting-control"
           onClick={() => setConfirmClearConfigsOpen(true)}
         >
-          {t('settings.clearConfigsCache')}
+          {t("settings.clearConfigsCache")}
         </Button>
       </Box>
 
@@ -139,14 +139,14 @@ function SettingsPage() {
 
       <Box component="section" className="setting" sx={settingSx}>
         <Typography variant="subtitle1" sx={{ mb: 0.5 }}>
-          {t('settings.clearCache')}
+          {t("settings.clearCache")}
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={hintSx}>
-          {t('settings.clearCacheHint')}
+          {t("settings.clearCacheHint")}
         </Typography>
         {cacheSizeBytes !== null ? (
           <Typography variant="body2" color="text.secondary" sx={hintSx}>
-            {t('settings.cacheSize', { size: formatBytes(cacheSizeBytes) })}
+            {t("settings.cacheSize", { size: formatBytes(cacheSizeBytes) })}
           </Typography>
         ) : null}
         <Button
@@ -156,7 +156,7 @@ function SettingsPage() {
           loading={clearing}
           onClick={() => setConfirmClearOpen(true)}
         >
-          {t('settings.clearCache')}
+          {t("settings.clearCache")}
         </Button>
       </Box>
 
@@ -166,12 +166,12 @@ function SettingsPage() {
         maxWidth="xs"
         fullWidth
       >
-        <DialogTitle>{t('settings.clearConfigsCache')}</DialogTitle>
-        <DialogContent>{t('settings.clearConfigsCacheConfirm')}</DialogContent>
+        <DialogTitle>{t("settings.clearConfigsCache")}</DialogTitle>
+        <DialogContent>{t("settings.clearConfigsCacheConfirm")}</DialogContent>
         <DialogActions>
-          <Button onClick={() => setConfirmClearConfigsOpen(false)}>{t('settings.cancel')}</Button>
+          <Button onClick={() => setConfirmClearConfigsOpen(false)}>{t("settings.cancel")}</Button>
           <Button color="primary" variant="outlined" onClick={confirmClearConfigsCache}>
-            {t('settings.confirm')}
+            {t("settings.confirm")}
           </Button>
         </DialogActions>
       </Dialog>
@@ -182,12 +182,12 @@ function SettingsPage() {
         maxWidth="xs"
         fullWidth
       >
-        <DialogTitle>{t('settings.clearCache')}</DialogTitle>
-        <DialogContent>{t('settings.clearCacheConfirm')}</DialogContent>
+        <DialogTitle>{t("settings.clearCache")}</DialogTitle>
+        <DialogContent>{t("settings.clearCacheConfirm")}</DialogContent>
         <DialogActions>
-          <Button onClick={() => setConfirmClearOpen(false)}>{t('settings.cancel')}</Button>
+          <Button onClick={() => setConfirmClearOpen(false)}>{t("settings.cancel")}</Button>
           <Button color="error" variant="outlined" onClick={() => void confirmClearCache()}>
-            {t('settings.confirm')}
+            {t("settings.confirm")}
           </Button>
         </DialogActions>
       </Dialog>
@@ -195,9 +195,9 @@ function SettingsPage() {
       <Snackbar
         open={message.length > 0}
         autoHideDuration={3000}
-        onClose={() => setMessage('')}
+        onClose={() => setMessage("")}
         message={message}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
       />
     </Container>
   );

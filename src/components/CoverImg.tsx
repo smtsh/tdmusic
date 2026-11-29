@@ -1,8 +1,8 @@
-import { useRef, type CSSProperties, type MouseEvent, type SyntheticEvent } from 'react';
-import CircularProgress from '@mui/material/CircularProgress';
-import { useTranslation } from 'react-i18next';
+import { useRef, type CSSProperties, type MouseEvent, type SyntheticEvent } from "react";
+import CircularProgress from "@mui/material/CircularProgress";
+import { useTranslation } from "react-i18next";
 
-import { useLazyLoad } from '@/hooks/useLazyLoad';
+import { useLazyLoad } from "@/hooks/useLazyLoad";
 
 export type CoverImgProps = {
   src?: string;
@@ -43,17 +43,17 @@ export function CoverImg({
   return (
     <div
       ref={rootRef}
-      className={`cover-img no-touch-callout${downloading ? ' cover-img--busy' : ''}${className ? ` ${className}` : ''}`}
+      className={`cover-img no-touch-callout${downloading ? " cover-img--busy" : ""}${className ? ` ${className}` : ""}`}
       style={rootStyle}
       aria-busy={downloading ? true : undefined}
-      aria-label={downloading ? t('player.downloading') : undefined}
+      aria-label={downloading ? t("player.downloading") : undefined}
       onContextMenu={preventContextMenu}
     >
       {showImage ? (
         <img
-          className={`cover-img__media${cover ? ' cover-img__media--cover' : ''}`}
+          className={`cover-img__media${cover ? " cover-img__media--cover" : ""}`}
           src={src}
-          alt={alt ?? ''}
+          alt={alt ?? ""}
           draggable={false}
           onLoad={onLoad}
         />

@@ -1,17 +1,17 @@
-import type { ReactNode } from 'react';
-import Box from '@mui/material/Box';
-import Collapse from '@mui/material/Collapse';
-import Drawer from '@mui/material/Drawer';
-import List from '@mui/material/List';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import ListItemText from '@mui/material/ListItemText';
-import ExpandLess from '@mui/icons-material/ExpandLess';
-import ExpandMore from '@mui/icons-material/ExpandMore';
-import { Link } from '@tanstack/react-router';
-import { useTranslation } from 'react-i18next';
+import type { ReactNode } from "react";
+import Box from "@mui/material/Box";
+import Collapse from "@mui/material/Collapse";
+import Drawer from "@mui/material/Drawer";
+import List from "@mui/material/List";
+import ListItemButton from "@mui/material/ListItemButton";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import ListItemText from "@mui/material/ListItemText";
+import ExpandLess from "@mui/icons-material/ExpandLess";
+import ExpandMore from "@mui/icons-material/ExpandMore";
+import { Link } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
 
-import type { AppLocale } from '@/lib/locale';
+import type { AppLocale } from "@/lib/locale";
 import {
   isActionNavLink,
   isLocaleNavLink,
@@ -19,7 +19,7 @@ import {
   navItems,
   type NavGroup,
   type NavLink,
-} from '@/components/nav/navConfig';
+} from "@/components/nav/navConfig";
 
 export type AppNavDrawerProps = {
   open: boolean;
@@ -47,7 +47,7 @@ export function AppNavDrawer({
   const { t } = useTranslation();
 
   function groupActive(item: NavGroup): boolean {
-    return item.key === 'nav.more' ? moreGroupActive : false;
+    return item.key === "nav.more" ? moreGroupActive : false;
   }
 
   function renderChild(child: NavLink): ReactNode {
@@ -122,7 +122,7 @@ export function AppNavDrawer({
         },
       }}
     >
-      <Box data-testid="nav-drawer" sx={{ height: '100%' }}>
+      <Box data-testid="nav-drawer" sx={{ height: "100%" }}>
         <List dense component="nav" sx={{ pt: 1 }}>
           {navItems.map((item) => {
             if (isNavGroup(item)) {

@@ -6,22 +6,22 @@ import {
   nextIndex,
   removeAtIndex,
   repeatModeForManualAdvance,
-} from './playerLogic';
-import type { QueueSession } from './queueSession';
+} from "./playerLogic";
+import type { QueueSession } from "./queueSession";
 
 export type EnqueueResult =
-  | { kind: 'playFrom'; sourceIds: string[] }
-  | { kind: 'session'; session: QueueSession };
+  | { kind: "playFrom"; sourceIds: string[] }
+  | { kind: "session"; session: QueueSession };
 
 export function playNext(session: QueueSession, id: string): EnqueueResult {
-  if (!id) return { kind: 'session', session };
+  if (!id) return { kind: "session", session };
   if (session.queue.length === 0 || !session.currentId) {
-    return { kind: 'playFrom', sourceIds: [id] };
+    return { kind: "playFrom", sourceIds: [id] };
   }
   const idx = session.currentIndex;
   const origIdx = mapOccurrenceIndex(session.queue, idx, session.originalQueue);
   return {
-    kind: 'session',
+    kind: "session",
     session: {
       ...session,
       queue: insertAfterCurrent(session.queue, idx, id),
@@ -35,12 +35,12 @@ export function playNext(session: QueueSession, id: string): EnqueueResult {
 }
 
 export function addToQueue(session: QueueSession, id: string): EnqueueResult {
-  if (!id) return { kind: 'session', session };
+  if (!id) return { kind: "session", session };
   if (session.queue.length === 0 || !session.currentId) {
-    return { kind: 'playFrom', sourceIds: [id] };
+    return { kind: "playFrom", sourceIds: [id] };
   }
   return {
-    kind: 'session',
+    kind: "session",
     session: {
       ...session,
       queue: appendId(session.queue, id),
@@ -50,27 +50,27 @@ export function addToQueue(session: QueueSession, id: string): EnqueueResult {
 }
 
 export type RemoveAtResult =
-  | { kind: 'clear' }
-  | { kind: 'goTo'; session: QueueSession; index: number }
-  | { kind: 'session'; session: QueueSession }
-  | { kind: 'pause' }
-  | { kind: 'noop' };
+  | { kind: "clear" }
+  | { kind: "goTo"; session: QueueSession; index: number }
+  | { kind: "session"; session: QueueSession }
+  | { kind: "pause" }
+  | { kind: "noop" };
 
 export function removeAt(session: QueueSession, index: number): RemoveAtResult {
-  if (index < 0 || index >= session.queue.length) return { kind: 'noop' };
+  if (index < 0 || index >= session.queue.length) return { kind: "noop" };
   const playingIndex = session.currentIndex;
   const removingCurrent = index === playingIndex;
   const origPos = mapOccurrenceIndex(session.queue, index, session.originalQueue);
 
   if (removingCurrent) {
-    if (session.queue.length === 1) return { kind: 'clear' };
+    if (session.queue.length === 1) return { kind: "clear" };
     const modeForAdvance = repeatModeForManualAdvance(session.repeatMode);
     const nextIdx = nextIndex(index, session.queue.length, {
       repeatMode: modeForAdvance,
       shuffle: session.shuffle,
     });
     const targetIdx = nextIdx != null && nextIdx !== index ? nextIdx : index > 0 ? index - 1 : null;
-    if (targetIdx == null) return { kind: 'pause' };
+    if (targetIdx == null) return { kind: "pause" };
 
     const nextQueue = removeAtIndex(session.queue, index, index).queue;
     let originalQueue = session.originalQueue;
@@ -78,7 +78,7 @@ export function removeAt(session: QueueSession, index: number): RemoveAtResult {
       originalQueue = removeAtIndex(session.originalQueue, origPos, origPos).queue;
     }
     return {
-      kind: 'goTo',
+      kind: "goTo",
       session: { ...session, queue: nextQueue, originalQueue },
       index: targetIdx > index ? targetIdx - 1 : targetIdx,
     };
@@ -96,7 +96,7 @@ export function removeAt(session: QueueSession, index: number): RemoveAtResult {
     originalQueue = removeAtIndex(session.originalQueue, origPos, origPos).queue;
   }
   return {
-    kind: 'session',
+    kind: "session",
     session: { ...session, queue: nextQueue, originalQueue, currentIndex, currentId },
   };
 }

@@ -1,7 +1,7 @@
-import Snackbar from '@mui/material/Snackbar';
-import { alpha, useTheme } from '@mui/material/styles';
+import Snackbar from "@mui/material/Snackbar";
+import { alpha, useTheme } from "@mui/material/styles";
 
-import { useNoticeStore } from '@/stores/notice';
+import { useNoticeStore } from "@/stores/notice";
 
 export function AppNotice() {
   const theme = useTheme();
@@ -16,21 +16,21 @@ export function AppNotice() {
       key={nonce}
       open={open}
       autoHideDuration={4000}
-      anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+      anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
       message={message}
       onClose={(_event, reason) => {
-        if (reason === 'clickaway') return;
+        if (reason === "clickaway") return;
         close();
       }}
       slotProps={{
         content: {
-          role: 'status',
-          'aria-live': 'polite',
+          role: "status",
+          "aria-live": "polite",
           sx: {
-            bgcolor: 'primary.main',
-            color: 'primary.contrastText',
+            bgcolor: "primary.main",
+            color: "primary.contrastText",
             fontWeight: 600,
-            letterSpacing: '0.01em',
+            letterSpacing: "0.01em",
             px: 2.5,
             py: 1.25,
             boxShadow: `0 10px 28px ${alpha(theme.palette.primary.main, 0.5)}`,
