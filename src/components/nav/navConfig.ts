@@ -16,7 +16,7 @@ import TranslateIcon from '@mui/icons-material/Translate';
 
 import type { AppLocale } from '@/lib/locale';
 
-export const GITHUB_ISSUES_URL = 'https://github.com/mengtaoxin/tdmusic/issues';
+export const GITHUB_ISSUES_URL = 'https://github.com/smtsh/tdmusic/issues';
 
 export type NavRouteLink = { to: string; key: string; Icon: SvgIconComponent };
 export type NavActionLink = { action: 'feedback'; key: string; Icon: SvgIconComponent };

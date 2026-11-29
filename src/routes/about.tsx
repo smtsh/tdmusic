@@ -12,7 +12,7 @@ export const Route = createFileRoute('/about')({
   component: AboutPage,
 });
 
-const GITHUB_URL = 'https://github.com/mengtaoxin/tdmusic';
+const GITHUB_URL = 'https://github.com/smtsh/tdmusic';
 
 function AboutPage() {
   const { t } = useTranslation();
