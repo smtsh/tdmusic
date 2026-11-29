@@ -1,14 +1,14 @@
-import type { ReactNode } from 'react';
-import Container from '@mui/material/Container';
-import LinearProgress from '@mui/material/LinearProgress';
+import type { ReactNode } from "react";
+import Container from "@mui/material/Container";
+import LinearProgress from "@mui/material/LinearProgress";
 
 const fillSx = {
-  display: 'flex',
-  flexDirection: 'column',
-  boxSizing: 'border-box',
-  height: '100%',
+  display: "flex",
+  flexDirection: "column",
+  boxSizing: "border-box",
+  height: "100%",
   minHeight: 0,
-  overflow: 'hidden',
+  overflow: "hidden",
 } as const;
 
 export type CatalogPageShellProps = {
@@ -26,7 +26,7 @@ export function CatalogPageShell({
   children,
 }: CatalogPageShellProps) {
   return (
-    <Container maxWidth={false} className={className ? `page ${className}` : 'page'} sx={fillSx}>
+    <Container maxWidth={false} className={className ? `page ${className}` : "page"} sx={fillSx}>
       {headerExtra}
       {loading ? <LinearProgress sx={{ mb: 2 }} /> : children}
     </Container>

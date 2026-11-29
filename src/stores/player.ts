@@ -1,28 +1,28 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 
-import { getItem, removeItem, setItem } from '@/lib/clientStorage';
+import { getItem, removeItem, setItem } from "@/lib/clientStorage";
 import {
   applyPlayFromChunk,
   applyPlayFromDone,
   applyPlayFromHead,
   applyPlayFromReset,
-} from '@/lib/playback/playFromApply';
-import { createPlayerSessionApply, readQueueSession } from '@/lib/playback/playerSessionApply';
+} from "@/lib/playback/playFromApply";
+import { createPlayerSessionApply, readQueueSession } from "@/lib/playback/playerSessionApply";
 import {
   hydratePlayerState,
   parsePlayerState,
   PLAYER_STORAGE_KEY,
-} from '@/lib/playback/playerStateCodec';
-import { createPlayFromSession } from '@/lib/playback/playFromSession';
-import type { RepeatMode } from '@/lib/playback/playerLogic';
-import { createPlayerPersist } from '@/lib/playback/playerPersist';
+} from "@/lib/playback/playerStateCodec";
+import { createPlayFromSession } from "@/lib/playback/playFromSession";
+import type { RepeatMode } from "@/lib/playback/playerLogic";
+import { createPlayerPersist } from "@/lib/playback/playerPersist";
 import {
   addToQueue as enqueueAdd,
   clearQueue,
   clearUpcomingTracks,
   playNext as enqueuePlayNext,
   removeAt as sessionRemoveAt,
-} from '@/lib/playback/queueMutations';
+} from "@/lib/playback/queueMutations";
 import {
   advanceNext,
   advancePrev,
@@ -32,8 +32,8 @@ import {
   withRepeatMode,
   withShuffleFlag,
   type QueueSession,
-} from '@/lib/playback/queueSession';
-import { clickTrack, moveToNext } from '@/lib/playback/trackClick';
+} from "@/lib/playback/queueSession";
+import { clickTrack, moveToNext } from "@/lib/playback/trackClick";
 
 type PlayerState = QueueSession & {
   currentTime: number;
@@ -114,7 +114,7 @@ export const usePlayerStore = create<PlayerState>((set, get) => {
 
   function next() {
     const result = advanceNext(sessionApply.readSession());
-    if (result.kind === 'pause') {
+    if (result.kind === "pause") {
       pause();
       return;
     }
@@ -185,11 +185,11 @@ export const usePlayerStore = create<PlayerState>((set, get) => {
         onChunk: (chunk) => {
           sessionApply.applySession(
             applyPlayFromChunk(sessionApply.readSession(), chunk),
-            'schedule',
+            "schedule",
           );
         },
         onDone: () => {
-          sessionApply.applySession(applyPlayFromDone(sessionApply.readSession()), 'flush');
+          sessionApply.applySession(applyPlayFromDone(sessionApply.readSession()), "flush");
         },
       });
     },
@@ -204,30 +204,30 @@ export const usePlayerStore = create<PlayerState>((set, get) => {
       );
       const id = sourceIds[index];
       switch (result.kind) {
-        case 'noop':
+        case "noop":
           return false;
-        case 'playFrom':
+        case "playFrom":
           player.playFrom(index, sourceIds);
           return false;
-        case 'resume':
+        case "resume":
           play();
           return false;
-        case 'playIndex':
+        case "playIndex":
           goToIndex(result.index, true);
           return false;
-        case 'insertAndPlay':
+        case "insertAndPlay":
           if (!id) return false;
           player.playNext(id);
           goToIndex(result.index, true);
           return false;
-        case 'queueNext':
+        case "queueNext":
           if (!id) return false;
           player.playNext(id);
           return true;
-        case 'moveNext':
+        case "moveNext":
           player.moveToPlayNext(result.index);
           return true;
-        case 'alreadyNext':
+        case "alreadyNext":
           return true;
         default: {
           const unreachable: never = result;
@@ -262,7 +262,7 @@ export const usePlayerStore = create<PlayerState>((set, get) => {
 
     prev() {
       const result = advancePrev(sessionApply.readSession(), get().currentTime);
-      if (result.kind === 'seekZero') {
+      if (result.kind === "seekZero") {
         get().seek(0);
         return;
       }
@@ -274,7 +274,7 @@ export const usePlayerStore = create<PlayerState>((set, get) => {
     },
 
     toggleRepeat() {
-      const order: RepeatMode[] = ['off', 'all', 'one'];
+      const order: RepeatMode[] = ["off", "all", "one"];
       const i = order.indexOf(get().repeatMode);
       sessionApply.applySession(
         withRepeatMode(sessionApply.readSession(), order[(i + 1) % order.length]!),
@@ -287,7 +287,7 @@ export const usePlayerStore = create<PlayerState>((set, get) => {
 
     playNext(id: string) {
       const result = enqueuePlayNext(sessionApply.readSession(), id);
-      if (result.kind === 'playFrom') {
+      if (result.kind === "playFrom") {
         get().playFrom(0, result.sourceIds);
         return;
       }
@@ -302,7 +302,7 @@ export const usePlayerStore = create<PlayerState>((set, get) => {
 
     addToQueue(id: string) {
       const result = enqueueAdd(sessionApply.readSession(), id);
-      if (result.kind === 'playFrom') {
+      if (result.kind === "playFrom") {
         get().playFrom(0, result.sourceIds);
         return;
       }
@@ -311,12 +311,12 @@ export const usePlayerStore = create<PlayerState>((set, get) => {
 
     removeAt(index: number) {
       const result = sessionRemoveAt(sessionApply.readSession(), index);
-      if (result.kind === 'noop') return;
-      if (result.kind === 'pause') {
+      if (result.kind === "noop") return;
+      if (result.kind === "pause") {
         pause();
         return;
       }
-      if (result.kind === 'clear') {
+      if (result.kind === "clear") {
         playFromSession.cancel();
         set({ ...clearQueue(sessionApply.readSession()), seekTo: 0 });
         clearPlaybackFields();
@@ -324,7 +324,7 @@ export const usePlayerStore = create<PlayerState>((set, get) => {
         flushPersist();
         return;
       }
-      if (result.kind === 'goTo') {
+      if (result.kind === "goTo") {
         set(result.session);
         goToIndex(result.index, true);
         return;
@@ -347,7 +347,7 @@ export const usePlayerStore = create<PlayerState>((set, get) => {
     },
 
     onEnded() {
-      if (get().repeatMode === 'one') {
+      if (get().repeatMode === "one") {
         get().seek(0);
         play();
         return;

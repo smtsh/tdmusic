@@ -1,7 +1,7 @@
-import type { IAudioMetadata } from 'music-metadata';
-import { parseBlob } from 'music-metadata';
+import type { IAudioMetadata } from "music-metadata";
+import { parseBlob } from "music-metadata";
 
-import type { ParsedAudioMeta } from '../catalog/mergeTrackMeta';
+import type { ParsedAudioMeta } from "../catalog/mergeTrackMeta";
 import {
   COVER_FILE_KEY,
   getCachedBlobUrl,
@@ -9,8 +9,8 @@ import {
   getExtractedTrackMeta,
   putCoverFile,
   putExtractedTrackMeta,
-} from './musicCache';
-import { isPlayablePath, isRemotePath } from '../paths';
+} from "./musicCache";
+import { isPlayablePath, isRemotePath } from "../paths";
 
 export type ExtractedMetaFields = {
   title?: string;
@@ -25,7 +25,7 @@ function pictureToBlob(
   picture: { format?: string; data: Uint8Array } | undefined,
 ): Blob | undefined {
   if (!picture?.data?.length) return undefined;
-  const format = picture.format || 'image/jpeg';
+  const format = picture.format || "image/jpeg";
   // Copy into a fresh ArrayBuffer-backed view for Blob compatibility.
   const copy = new Uint8Array(picture.data.byteLength);
   copy.set(picture.data);
@@ -70,7 +70,7 @@ async function resolveAudioBlob(
 }
 
 async function toParsedAudioMeta(
-  fields: Pick<ExtractedMetaFields, 'title' | 'artist' | 'album'>,
+  fields: Pick<ExtractedMetaFields, "title" | "artist" | "album">,
   sourceUrl: string,
 ): Promise<ParsedAudioMeta> {
   const coverUrl = (await getCachedBlobUrl(sourceUrl, COVER_FILE_KEY)) ?? undefined;

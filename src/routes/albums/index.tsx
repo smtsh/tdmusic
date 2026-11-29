@@ -1,12 +1,12 @@
-import { createFileRoute } from '@tanstack/react-router';
-import Container from '@mui/material/Container';
-import LinearProgress from '@mui/material/LinearProgress';
+import { createFileRoute } from "@tanstack/react-router";
+import Container from "@mui/material/Container";
+import LinearProgress from "@mui/material/LinearProgress";
 
-import { AlbumGallery } from '@/components/AlbumGallery';
-import { albumPath, firstAlbumCoverSrc } from '@/lib/routes/albumRoutes';
-import { selectAlbums, useCatalogStore } from '@/stores/catalog';
+import { AlbumGallery } from "@/components/AlbumGallery";
+import { albumPath, firstAlbumCoverSrc } from "@/lib/routes/albumRoutes";
+import { selectAlbums, useCatalogStore } from "@/stores/catalog";
 
-export const Route = createFileRoute('/albums/')({
+export const Route = createFileRoute("/albums/")({
   component: AlbumsPage,
 });
 
@@ -25,12 +25,12 @@ function AlbumsPage() {
       maxWidth={false}
       className="page albums-page"
       sx={{
-        display: 'flex',
-        flexDirection: 'column',
-        boxSizing: 'border-box',
-        height: '100%',
+        display: "flex",
+        flexDirection: "column",
+        boxSizing: "border-box",
+        height: "100%",
         minHeight: 0,
-        overflow: 'hidden',
+        overflow: "hidden",
       }}
     >
       {loading ? (

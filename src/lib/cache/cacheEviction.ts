@@ -1,4 +1,4 @@
-import { deleteTrackCacheRecords, listTrackMetas } from './cacheStore';
+import { deleteTrackCacheRecords, listTrackMetas } from "./cacheStore";
 
 const SOFT_QUOTA_RATIO = 0.85;
 
@@ -39,7 +39,7 @@ export async function ensureQuota(
   if (usage + Math.max(0, minBytes) <= limit) return;
 
   const ready = (await listTrackMetas())
-    .filter((m) => m.status === 'ready')
+    .filter((m) => m.status === "ready")
     .sort((a, b) => a.downloadedAt - b.downloadedAt);
 
   // Sequential on purpose: each eviction must be observed before deciding on the next.

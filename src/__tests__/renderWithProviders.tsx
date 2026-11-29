@@ -1,7 +1,7 @@
-import { type ReactElement, type ReactNode } from 'react';
-import { render, type RenderOptions } from '@testing-library/react';
-import CssBaseline from '@mui/material/CssBaseline';
-import { ThemeProvider } from '@mui/material/styles';
+import { type ReactElement, type ReactNode } from "react";
+import { render, type RenderOptions } from "@testing-library/react";
+import CssBaseline from "@mui/material/CssBaseline";
+import { ThemeProvider } from "@mui/material/styles";
 import {
   RouterProvider,
   createMemoryHistory,
@@ -9,23 +9,23 @@ import {
   createRoute,
   createRouter,
   type AnyRouter,
-} from '@tanstack/react-router';
+} from "@tanstack/react-router";
 
-import '@/i18n';
-import { muiTheme } from '@/theme/muiTheme';
+import "@/i18n";
+import { muiTheme } from "@/theme/muiTheme";
 
 const STUB_PATHS = [
-  '/now-playing',
-  '/music',
-  '/playlists',
-  '/artists',
-  '/albums',
-  '/search',
-  '/settings',
-  '/stats',
-  '/config-guides',
-  '/about',
-  '/logs',
+  "/now-playing",
+  "/music",
+  "/playlists",
+  "/artists",
+  "/albums",
+  "/search",
+  "/settings",
+  "/stats",
+  "/config-guides",
+  "/about",
+  "/logs",
 ] as const;
 
 type ProvidersProps = {
@@ -44,7 +44,7 @@ export function TestProviders({ children, withCssBaseline = true }: ProvidersPro
 
 export function renderWithProviders(
   ui: ReactElement,
-  options?: Omit<RenderOptions, 'wrapper'> & { withCssBaseline?: boolean },
+  options?: Omit<RenderOptions, "wrapper"> & { withCssBaseline?: boolean },
 ) {
   const { withCssBaseline = true, ...renderOptions } = options ?? {};
   return render(ui, {
@@ -73,7 +73,7 @@ export function createTestRouter(options: TestRouterOptions): AnyRouter {
   const {
     component: Page,
     rootComponent,
-    initialEntries = ['/'],
+    initialEntries = ["/"],
     withCssBaseline = true,
     extraPaths = [],
   } = options;
@@ -107,7 +107,7 @@ export function createTestRouter(options: TestRouterOptions): AnyRouter {
 
   const indexRoute = createRoute({
     getParentRoute: () => rootRoute,
-    path: '/',
+    path: "/",
     component: Page,
   });
 

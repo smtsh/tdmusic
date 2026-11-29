@@ -1,6 +1,6 @@
-import { UNKNOWN_ALBUM, UNKNOWN_ARTIST } from '../catalog/displayLabels';
-import { firstAlbumCoverSrc } from './albumRoutes';
-import { decodeRouteParam } from './routeParams';
+import { UNKNOWN_ALBUM, UNKNOWN_ARTIST } from "../catalog/displayLabels";
+import { firstAlbumCoverSrc } from "./albumRoutes";
+import { decodeRouteParam } from "./routeParams";
 
 export type ArtistTrackLike = {
   displayArtist: string;
@@ -72,12 +72,12 @@ export function tracksForArtistAlbum<T extends ArtistTrackLike>(
 
 export type ArtistAlbumsGalleryEntry =
   | {
-      kind: 'all-music';
+      kind: "all-music";
       trackCount: number;
       coverSrc?: string;
     }
   | {
-      kind: 'album';
+      kind: "album";
       name: string;
       trackCount: number;
       coverSrc?: string;
@@ -95,12 +95,12 @@ export function artistAlbumsGalleryEntries<T extends ArtistTrackLike & { display
   const albums = albumsForArtist(tracks, artistName);
   return [
     {
-      kind: 'all-music',
+      kind: "all-music",
       trackCount: artistTracks.length,
       coverSrc: firstAlbumCoverSrc(artistTracks),
     },
     ...albums.map((group) => ({
-      kind: 'album' as const,
+      kind: "album" as const,
       name: group.name,
       trackCount: group.tracks.length,
       coverSrc: firstAlbumCoverSrc(group.tracks),

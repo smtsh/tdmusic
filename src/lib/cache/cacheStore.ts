@@ -1,11 +1,11 @@
-import Dexie, { type EntityTable, type Table } from 'dexie';
+import Dexie, { type EntityTable, type Table } from "dexie";
 
-import { blobForPlayableObjectUrl } from './audioMimeFromPath';
+import { blobForPlayableObjectUrl } from "./audioMimeFromPath";
 
 export type TrackCacheMeta = {
   sourceUrl: string;
   id?: string;
-  status: 'pending' | 'ready';
+  status: "pending" | "ready";
   downloadedAt: number;
 };
 
@@ -24,26 +24,26 @@ export type DownloadQueueEntry = {
   addedAt: number;
 };
 
-export const AUDIO_FILE_KEY = '__audio__';
-export const COVER_FILE_KEY = '__cover__';
-const KEY_SEP = '\0';
+export const AUDIO_FILE_KEY = "__audio__";
+export const COVER_FILE_KEY = "__cover__";
+const KEY_SEP = "\0";
 
-const db = new Dexie('music-cache') as Dexie & {
-  meta: EntityTable<TrackCacheMeta, 'sourceUrl'>;
+const db = new Dexie("music-cache") as Dexie & {
+  meta: EntityTable<TrackCacheMeta, "sourceUrl">;
   /** Outbound keys from `fileRecordKey`; values are raw Blobs. */
   files: Table<Blob, string>;
-  trackMeta: EntityTable<ExtractedTrackMeta, 'sourceUrl'>;
-  downloadQueue: EntityTable<DownloadQueueEntry, 'sourceUrl'>;
+  trackMeta: EntityTable<ExtractedTrackMeta, "sourceUrl">;
+  downloadQueue: EntityTable<DownloadQueueEntry, "sourceUrl">;
 };
 
 db.version(1).stores({
-  meta: 'sourceUrl',
-  files: '',
-  trackMeta: 'sourceUrl',
+  meta: "sourceUrl",
+  files: "",
+  trackMeta: "sourceUrl",
 });
 
 db.version(2).stores({
-  downloadQueue: 'sourceUrl, addedAt',
+  downloadQueue: "sourceUrl, addedAt",
 });
 
 const blobUrlCache = new Map<string, string>();
@@ -71,7 +71,7 @@ function revokeBlobUrlsForSource(sourceUrl: string) {
 
 export async function isTrackCached(sourceUrl: string): Promise<boolean> {
   const meta = await db.meta.get(sourceUrl);
-  return meta?.status === 'ready';
+  return meta?.status === "ready";
 }
 
 export async function getCachedFile(
@@ -144,7 +144,7 @@ export type CachedFileInfo = { size: number; type: string };
 
 /** What IndexedDB holds for one track (audio, extracted cover, tags). */
 export type TrackCacheDetails = {
-  status: TrackCacheMeta['status'] | null;
+  status: TrackCacheMeta["status"] | null;
   downloadedAt: number | null;
   audio: CachedFileInfo | null;
   cover: CachedFileInfo | null;
@@ -187,11 +187,11 @@ export async function getMusicCacheSizeBytes(): Promise<number> {
 export async function deleteTrackCacheRecords(sourceUrl: string): Promise<void> {
   revokeBlobUrlsForSource(sourceUrl);
 
-  await db.transaction('rw', db.meta, db.files, db.trackMeta, async () => {
+  await db.transaction("rw", db.meta, db.files, db.trackMeta, async () => {
     await Promise.all([
       db.meta.delete(sourceUrl),
       db.trackMeta.delete(sourceUrl),
-      db.files.where(':id').startsWith(`${sourceUrl}${KEY_SEP}`).delete(),
+      db.files.where(":id").startsWith(`${sourceUrl}${KEY_SEP}`).delete(),
     ]);
   });
 }
@@ -199,14 +199,14 @@ export async function deleteTrackCacheRecords(sourceUrl: string): Promise<void> 
 export async function clearAllCacheRecords(): Promise<void> {
   revokeAllBlobUrls();
 
-  await db.transaction('rw', db.meta, db.files, db.trackMeta, async () => {
+  await db.transaction("rw", db.meta, db.files, db.trackMeta, async () => {
     await Promise.all([db.meta.clear(), db.files.clear(), db.trackMeta.clear()]);
   });
 }
 
 /** Manual download queue, oldest first. */
 export async function listDownloadQueue(): Promise<DownloadQueueEntry[]> {
-  return db.downloadQueue.orderBy('addedAt').toArray();
+  return db.downloadQueue.orderBy("addedAt").toArray();
 }
 
 export async function putDownloadQueueEntries(entries: DownloadQueueEntry[]): Promise<void> {

@@ -1,17 +1,17 @@
-import { createFileRoute } from '@tanstack/react-router';
-import Alert from '@mui/material/Alert';
-import Container from '@mui/material/Container';
-import LinearProgress from '@mui/material/LinearProgress';
-import { useTranslation } from 'react-i18next';
+import { createFileRoute } from "@tanstack/react-router";
+import Alert from "@mui/material/Alert";
+import Container from "@mui/material/Container";
+import LinearProgress from "@mui/material/LinearProgress";
+import { useTranslation } from "react-i18next";
 
-import { PlayAllButtons } from '@/components/PlayAllButtons';
-import { TrackList } from '@/components/TrackList';
-import { useTrackListPlayback } from '@/hooks/useTrackListPlayback';
-import { findPlaylistById } from '@/lib/routes/playlistRoutes';
-import { selectTrackById, useCatalogStore } from '@/stores/catalog';
-import type { DisplayTrack } from '@/lib/catalog/catalogIndex';
+import { PlayAllButtons } from "@/components/PlayAllButtons";
+import { TrackList } from "@/components/TrackList";
+import { useTrackListPlayback } from "@/hooks/useTrackListPlayback";
+import { findPlaylistById } from "@/lib/routes/playlistRoutes";
+import { selectTrackById, useCatalogStore } from "@/stores/catalog";
+import type { DisplayTrack } from "@/lib/catalog/catalogIndex";
 
-export const Route = createFileRoute('/playlists/$name')({
+export const Route = createFileRoute("/playlists/$name")({
   component: PlaylistDetailPage,
 });
 
@@ -48,7 +48,7 @@ function PlaylistDetailPage() {
     <Container maxWidth={false} className="page">
       {!loading && !playlist ? (
         <Alert severity="warning" sx={{ mb: 2 }}>
-          {t('playlist.notFound')}
+          {t("playlist.notFound")}
         </Alert>
       ) : null}
 

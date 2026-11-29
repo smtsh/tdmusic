@@ -1,4 +1,4 @@
-import type { DisplayTrack } from '@/lib/catalog/catalogIndex';
+import type { DisplayTrack } from "@/lib/catalog/catalogIndex";
 
 type MediaSessionPlayer = {
   play: () => void;
@@ -17,7 +17,7 @@ export type MediaSessionSyncOptions = {
 };
 
 export function hasMediaSession(): boolean {
-  return typeof navigator !== 'undefined' && 'mediaSession' in navigator;
+  return typeof navigator !== "undefined" && "mediaSession" in navigator;
 }
 
 /** Bind Media Session metadata and transport handlers for OS / lock-screen controls. */
@@ -33,7 +33,7 @@ export function syncMediaSession(
   if (updateMetadata) {
     if (track) {
       const artwork = track.displayCover
-        ? [{ src: track.displayCover, sizes: '512x512', type: 'image/jpeg' }]
+        ? [{ src: track.displayCover, sizes: "512x512", type: "image/jpeg" }]
         : [];
       session.metadata = new MediaMetadata({
         title: track.displayTitle,
@@ -46,7 +46,7 @@ export function syncMediaSession(
     }
   }
 
-  session.playbackState = player.playing ? 'playing' : 'paused';
+  session.playbackState = player.playing ? "playing" : "paused";
 
   if (updateMetadata) {
     const bind = (action: MediaSessionAction, handler: MediaSessionActionHandler | null) => {
@@ -57,19 +57,19 @@ export function syncMediaSession(
       }
     };
 
-    bind('play', () => player.play());
-    bind('pause', () => player.pause());
-    bind('previoustrack', () => player.prev());
-    bind('nexttrack', () => player.next());
-    bind('seekto', (details) => {
+    bind("play", () => player.play());
+    bind("pause", () => player.pause());
+    bind("previoustrack", () => player.prev());
+    bind("nexttrack", () => player.next());
+    bind("seekto", (details) => {
       if (details.seekTime != null && Number.isFinite(details.seekTime)) {
         player.seek(details.seekTime);
       }
     });
     // Clear seek ±N handlers: on compact lock-screen / notification rows,
     // seekforward/seekbackward preempt previoustrack/nexttrack when both are set.
-    bind('seekbackward', null);
-    bind('seekforward', null);
+    bind("seekbackward", null);
+    bind("seekforward", null);
   }
 
   if (track && Number.isFinite(player.duration) && player.duration > 0) {

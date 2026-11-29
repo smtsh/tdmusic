@@ -1,14 +1,14 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from "vitest";
 
-import { createCatalogBootstrap } from '../createCatalogBootstrap';
+import { createCatalogBootstrap } from "../createCatalogBootstrap";
 
 function fakePorts() {
   return {
-    loadCatalog: vi.fn<() => Promise<void>>(async () => undefined),
-    getTrackIds: vi.fn<() => readonly string[]>(() => ['a', 'b']),
+    loadCatalog: vi.fn<() => Promise<void>>(() => Promise.resolve()),
+    getTrackIds: vi.fn<() => readonly string[]>(() => ["a", "b"]),
     hydratePlayer: vi.fn<(knownIds: Set<string>) => boolean>(() => true),
-    clearAllMusicCaches: vi.fn<() => Promise<void>>(async () => undefined),
-    clearPlayHistory: vi.fn<() => Promise<void>>(async () => undefined),
+    clearAllMusicCaches: vi.fn<() => Promise<void>>(() => Promise.resolve()),
+    clearPlayHistory: vi.fn<() => Promise<void>>(() => Promise.resolve()),
     clearEnrichQueue: vi.fn<() => void>(),
     resetDisplayFromConfig: vi.fn<() => void>(),
     scheduleEnrichment: vi.fn<() => void>(),
@@ -16,18 +16,18 @@ function fakePorts() {
   };
 }
 
-describe('createCatalogBootstrap', () => {
-  it('loadCatalogAndHydratePlayer loads then hydrates known ids', async () => {
+describe("createCatalogBootstrap", () => {
+  it("loadCatalogAndHydratePlayer loads then hydrates known ids", async () => {
     const ports = fakePorts();
     const api = createCatalogBootstrap(ports);
 
     await api.loadCatalogAndHydratePlayer();
 
     expect(ports.loadCatalog).toHaveBeenCalledOnce();
-    expect(ports.hydratePlayer).toHaveBeenCalledWith(new Set(['a', 'b']));
+    expect(ports.hydratePlayer).toHaveBeenCalledWith(new Set(["a", "b"]));
   });
 
-  it('ensureCatalogLoaded is a no-op when tracks already exist', async () => {
+  it("ensureCatalogLoaded is a no-op when tracks already exist", async () => {
     const ports = fakePorts();
     const api = createCatalogBootstrap(ports);
 
@@ -37,7 +37,7 @@ describe('createCatalogBootstrap', () => {
     expect(ports.hydratePlayer).not.toHaveBeenCalled();
   });
 
-  it('ensureCatalogLoaded loads when the catalog is empty', async () => {
+  it("ensureCatalogLoaded loads when the catalog is empty", async () => {
     const ports = fakePorts();
     ports.getTrackIds.mockReturnValue([]);
     const api = createCatalogBootstrap(ports);
@@ -48,7 +48,7 @@ describe('createCatalogBootstrap', () => {
     expect(ports.hydratePlayer).toHaveBeenCalledWith(new Set());
   });
 
-  it('concurrent loadCatalogAndHydratePlayer callers share one in-flight load', async () => {
+  it("concurrent loadCatalogAndHydratePlayer callers share one in-flight load", async () => {
     const ports = fakePorts();
     let finish!: () => void;
     const gate = new Promise<void>((resolve) => {
@@ -68,7 +68,7 @@ describe('createCatalogBootstrap', () => {
     expect(ports.hydratePlayer).toHaveBeenCalledOnce();
   });
 
-  it('clearMusicCachesAndRefresh clears caches, play history, resets display, re-enriches, and clears now playing', async () => {
+  it("clearMusicCachesAndRefresh clears caches, play history, resets display, re-enriches, and clears now playing", async () => {
     const ports = fakePorts();
     const api = createCatalogBootstrap(ports);
 

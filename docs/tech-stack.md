@@ -18,7 +18,7 @@ tdmusic is a React SPA (Vite) at the repo root — no separate `api/` or `web/` 
 | Audio meta    | music-metadata                                                                       |
 | IndexedDB     | Dexie (no raw `indexedDB` calls in app code)                                         |
 | Shared kit    | tdkit → @mengtaoxin/tdkit (GitHub Packages)                                          |
-| Lint / format | oxlint + oxfmt                                                                       |
+| Lint / format | oxlint + oxfmt via @smtsh/oxc-config (GitHub Packages)                               |
 | Unit tests    | Vitest + Testing Library + jsdom                                                     |
 | Coverage      | `@vitest/coverage-v8` (`npm run test:coverage`)                                      |
 | E2E           | Playwright (`@playwright/test` 1.64.1)                                               |

@@ -1,18 +1,18 @@
-import { TdLog } from 'tdkit';
+import { TdLog } from "tdkit";
 
 import {
   clearAllMusicCaches,
   resumeManualDownloads,
   setManualDownloadHooks,
-} from '@/lib/cache/musicCache';
-import { bindCatalogBootstrap } from '@/lib/catalog/catalogBootstrap';
-import { clearEnrichQueue } from '@/lib/catalog/enrichQueue';
-import { loadConfigsJson } from '@/lib/catalog/loadConfigs';
-import { runCatalogLoad } from '@/lib/catalog/runCatalogLoad';
-import { clearPlayHistory } from '@/lib/playback/playHistoryStore';
-import { reportFailure } from '@/lib/reportFailure';
-import { useCatalogStore } from '@/stores/catalog';
-import { usePlayerStore } from '@/stores/player';
+} from "@/lib/cache/musicCache";
+import { bindCatalogBootstrap } from "@/lib/catalog/catalogBootstrap";
+import { clearEnrichQueue } from "@/lib/catalog/enrichQueue";
+import { loadConfigsJson } from "@/lib/catalog/loadConfigs";
+import { runCatalogLoad } from "@/lib/catalog/runCatalogLoad";
+import { clearPlayHistory } from "@/lib/playback/playHistoryStore";
+import { reportFailure } from "@/lib/reportFailure";
+import { useCatalogStore } from "@/stores/catalog";
+import { usePlayerStore } from "@/stores/player";
 
 /** Bind catalog bootstrap ports to the live Zustand stores. */
 export function bindAppCatalogBootstrap() {

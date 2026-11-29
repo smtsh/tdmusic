@@ -1,13 +1,13 @@
 const EXT_TO_MIME: Record<string, string> = {
-  mp3: 'audio/mpeg',
-  flac: 'audio/flac',
-  m4a: 'audio/mp4',
-  mp4: 'audio/mp4',
-  ogg: 'audio/ogg',
-  opus: 'audio/ogg',
-  wav: 'audio/wav',
-  aac: 'audio/aac',
-  webm: 'audio/webm',
+  mp3: "audio/mpeg",
+  flac: "audio/flac",
+  m4a: "audio/mp4",
+  mp4: "audio/mp4",
+  ogg: "audio/ogg",
+  opus: "audio/ogg",
+  wav: "audio/wav",
+  aac: "audio/aac",
+  webm: "audio/webm",
 };
 
 /** MIME for `<audio>` from a track path/URL extension; undefined when unknown. */
@@ -20,8 +20,8 @@ export function audioMimeFromPath(path: string): string | undefined {
     if (/^https?:\/\//i.test(trimmed)) {
       pathname = new URL(trimmed).pathname;
     } else {
-      const q = pathname.indexOf('?');
-      const h = pathname.indexOf('#');
+      const q = pathname.indexOf("?");
+      const h = pathname.indexOf("#");
       const cut = Math.min(q >= 0 ? q : pathname.length, h >= 0 ? h : pathname.length);
       pathname = pathname.slice(0, cut);
     }

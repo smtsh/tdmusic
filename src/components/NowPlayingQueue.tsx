@@ -1,15 +1,15 @@
-import { useRef } from 'react';
-import Box from '@mui/material/Box';
-import IconButton from '@mui/material/IconButton';
-import Typography from '@mui/material/Typography';
-import CloseIcon from '@mui/icons-material/Close';
-import { useTranslation } from 'react-i18next';
+import { useRef } from "react";
+import Box from "@mui/material/Box";
+import IconButton from "@mui/material/IconButton";
+import Typography from "@mui/material/Typography";
+import CloseIcon from "@mui/icons-material/Close";
+import { useTranslation } from "react-i18next";
 
-import { ClearUpcomingButton } from '@/components/ClearUpcomingButton';
-import { TRACK_ROW_HEIGHT, TrackListItem } from '@/components/TrackListItem';
-import { VirtualRowList } from '@/components/VirtualRowList';
-import type { DisplayTrack } from '@/lib/catalog/catalogIndex';
-import { playingQueueRowIndex } from '@/lib/playback/queueListScroll';
+import { ClearUpcomingButton } from "@/components/ClearUpcomingButton";
+import { TRACK_ROW_HEIGHT, TrackListItem } from "@/components/TrackListItem";
+import { VirtualRowList } from "@/components/VirtualRowList";
+import type { DisplayTrack } from "@/lib/catalog/catalogIndex";
+import { playingQueueRowIndex } from "@/lib/playback/queueListScroll";
 
 export type NowPlayingQueueRow = {
   key: string;
@@ -44,29 +44,29 @@ export function NowPlayingQueue({
   return (
     <Box
       sx={{
-        flex: '1 1 auto',
+        flex: "1 1 auto",
         minHeight: 0,
-        display: 'flex',
-        flexDirection: 'column',
+        display: "flex",
+        flexDirection: "column",
       }}
     >
       <Box
         sx={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
           mb: 1.5,
           gap: 1.5,
-          flexWrap: 'wrap',
+          flexWrap: "wrap",
           flexShrink: 0,
         }}
       >
-        <Typography variant="h6" component="h2" sx={{ m: 0, whiteSpace: 'nowrap', flexShrink: 0 }}>
-          {t('player.queue')}
+        <Typography variant="h6" component="h2" sx={{ m: 0, whiteSpace: "nowrap", flexShrink: 0 }}>
+          {t("player.queue")}
         </Typography>
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, ml: 'auto', flexWrap: 'wrap' }}>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1, ml: "auto", flexWrap: "wrap" }}>
           {queueRows.length > 1 ? <ClearUpcomingButton onClick={clearUpcoming} /> : null}
-          <IconButton aria-label={t('player.closeQueue')} onClick={onClose} edge="end">
+          <IconButton aria-label={t("player.closeQueue")} onClick={onClose} edge="end">
             <CloseIcon />
           </IconButton>
         </Box>

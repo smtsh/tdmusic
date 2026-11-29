@@ -1,23 +1,23 @@
-import { createFileRoute } from '@tanstack/react-router';
-import Alert from '@mui/material/Alert';
-import Container from '@mui/material/Container';
-import LinearProgress from '@mui/material/LinearProgress';
-import { useTranslation } from 'react-i18next';
+import { createFileRoute } from "@tanstack/react-router";
+import Alert from "@mui/material/Alert";
+import Container from "@mui/material/Container";
+import LinearProgress from "@mui/material/LinearProgress";
+import { useTranslation } from "react-i18next";
 
-import { AlbumGallery, type AlbumGalleryTile } from '@/components/AlbumGallery';
+import { AlbumGallery, type AlbumGalleryTile } from "@/components/AlbumGallery";
 import {
   artistAlbumPath,
   artistAlbumsGalleryEntries,
   artistPath,
   findArtistGroup,
-} from '@/lib/routes/artistRoutes';
-import { decodeRouteParam } from '@/lib/routes/routeParams';
-import { selectArtists, useCatalogStore } from '@/stores/catalog';
+} from "@/lib/routes/artistRoutes";
+import { decodeRouteParam } from "@/lib/routes/routeParams";
+import { selectArtists, useCatalogStore } from "@/stores/catalog";
 
 /** Sentinel tile name for the all-music gallery entry (not an album title). */
-const ALL_MUSIC_TILE_NAME = '__artist_all_music__';
+const ALL_MUSIC_TILE_NAME = "__artist_all_music__";
 
-export const Route = createFileRoute('/artists/$name_/albums')({
+export const Route = createFileRoute("/artists/$name_/albums")({
   component: ArtistAlbumsPage,
 });
 
@@ -32,10 +32,10 @@ function ArtistAlbumsPage() {
 
   const galleryTiles: AlbumGalleryTile[] = artist
     ? artistAlbumsGalleryEntries(artist.tracks, artist.name).map((entry) => {
-        if (entry.kind === 'all-music') {
+        if (entry.kind === "all-music") {
           return {
             name: ALL_MUSIC_TILE_NAME,
-            label: t('artist.allMusic'),
+            label: t("artist.allMusic"),
             trackCount: entry.trackCount,
             coverSrc: entry.coverSrc,
             to: artistPath(artist.name),
@@ -58,17 +58,17 @@ function ArtistAlbumsPage() {
       maxWidth={false}
       className="page artist-albums-page"
       sx={{
-        display: 'flex',
-        flexDirection: 'column',
-        boxSizing: 'border-box',
-        height: '100%',
+        display: "flex",
+        flexDirection: "column",
+        boxSizing: "border-box",
+        height: "100%",
         minHeight: 0,
-        overflow: 'hidden',
+        overflow: "hidden",
       }}
     >
       {!loading && !artist ? (
         <Alert severity="warning" sx={{ mb: 2 }}>
-          {t('artist.notFound')}
+          {t("artist.notFound")}
         </Alert>
       ) : null}
 

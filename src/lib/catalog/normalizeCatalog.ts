@@ -5,7 +5,7 @@ export type RawMusicEntry = {
   artist?: unknown;
   album?: unknown;
   cover?: unknown;
-  'volume-ratio'?: unknown;
+  "volume-ratio"?: unknown;
 };
 
 export type MusicTrack = {
@@ -34,7 +34,7 @@ export type NormalizedPlaylist = {
 };
 
 function asOptionalString(value: unknown): string | undefined {
-  if (typeof value !== 'string') return undefined;
+  if (typeof value !== "string") return undefined;
   const trimmed = value.trim();
   return trimmed.length > 0 ? trimmed : undefined;
 }
@@ -44,7 +44,7 @@ const MAX_VOLUME_RATIO = 100;
 
 /** Finite number in [0, 100]; otherwise default 100. Values above 100 clamp to 100. */
 export function parseVolumeRatio(value: unknown): number {
-  if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
     return DEFAULT_VOLUME_RATIO;
   }
   return Math.min(value, MAX_VOLUME_RATIO);
@@ -59,14 +59,14 @@ export function normalizeSongs(rawList: unknown): {
   const seen = new Set<string>();
 
   if (!Array.isArray(rawList)) {
-    return { tracks, errors: ['songs must be an array'] };
+    return { tracks, errors: ["songs must be an array"] };
   }
 
   for (const raw of rawList) {
     const entry = (raw ?? {}) as RawMusicEntry;
     const id = asOptionalString(entry.id);
     const url = asOptionalString(entry.url);
-    const label = id ?? url ?? '(unknown)';
+    const label = id ?? url ?? "(unknown)";
 
     if (!id) {
       errors.push(`${label}: missing id, ignored`);
@@ -85,7 +85,7 @@ export function normalizeSongs(rawList: unknown): {
     const track: MusicTrack = {
       id,
       url,
-      volumeRatio: parseVolumeRatio(entry['volume-ratio']),
+      volumeRatio: parseVolumeRatio(entry["volume-ratio"]),
     };
     const title = asOptionalString(entry.title);
     const artist = asOptionalString(entry.artist);
@@ -102,7 +102,7 @@ export function normalizeSongs(rawList: unknown): {
 }
 
 export function normalizePlaylist(raw: unknown, tracks: MusicTrack[]): NormalizedPlaylist | null {
-  if (!raw || typeof raw !== 'object') return null;
+  if (!raw || typeof raw !== "object") return null;
   const playlist = raw as RawPlaylist;
   const id = asOptionalString(playlist.id);
   if (!id) return null;
@@ -131,7 +131,7 @@ export function normalizePlaylists(
   for (const entry of raw) {
     const playlist = (entry ?? {}) as RawPlaylist;
     const id = asOptionalString(playlist.id);
-    const label = asOptionalString(playlist.title) ?? id ?? '(unknown)';
+    const label = asOptionalString(playlist.title) ?? id ?? "(unknown)";
     if (!id) {
       errors.push(`playlist ${label}: missing id, ignored`);
       continue;

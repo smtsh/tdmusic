@@ -1,15 +1,15 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from "react";
 
-import { useManualDownload } from '@/hooks/useManualDownload';
-import { useTrackDownload } from '@/hooks/useTrackDownload';
+import { useManualDownload } from "@/hooks/useManualDownload";
+import { useTrackDownload } from "@/hooks/useTrackDownload";
 import {
   getTrackCacheDetails,
   getTrackDownloadFailure,
   subscribeCacheDownloads,
   type TrackCacheDetails,
-} from '@/lib/cache/musicCache';
-import type { DisplayTrack } from '@/lib/catalog/catalogIndex';
-import { getTrackPlayStats, type TrackPlayStats } from '@/lib/playback/playHistory';
+} from "@/lib/cache/musicCache";
+import type { DisplayTrack } from "@/lib/catalog/catalogIndex";
+import { getTrackPlayStats, type TrackPlayStats } from "@/lib/playback/playHistory";
 
 /** Live download state plus what IndexedDB and play history know about one track. */
 export function useTrackInfo(track: DisplayTrack) {

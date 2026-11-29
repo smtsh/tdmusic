@@ -1,7 +1,7 @@
-import { useEffect, useRef, type ReactNode } from 'react';
-import Box from '@mui/material/Box';
-import Drawer from '@mui/material/Drawer';
-import { alpha, type Theme } from '@mui/material/styles';
+import { useEffect, useRef, type ReactNode } from "react";
+import Box from "@mui/material/Box";
+import Drawer from "@mui/material/Drawer";
+import { alpha, type Theme } from "@mui/material/styles";
 
 export type NowPlayingQueueSheetProps = {
   open: boolean;
@@ -13,7 +13,7 @@ function contentBandSx(theme: Theme) {
   return {
     top: theme.layout.appBarHeight,
     bottom: theme.layout.footerClearance,
-    height: 'auto' as const,
+    height: "auto" as const,
   };
 }
 
@@ -32,8 +32,8 @@ export function NowPlayingQueueSheet({ open, onClose, children }: NowPlayingQueu
     };
 
     // Capture so app-bar / footer clicks (outside the clipped Modal band) still dismiss.
-    document.addEventListener('pointerdown', handlePointerDown, true);
-    return () => document.removeEventListener('pointerdown', handlePointerDown, true);
+    document.addEventListener("pointerdown", handlePointerDown, true);
+    return () => document.removeEventListener("pointerdown", handlePointerDown, true);
   }, [open, onClose]);
 
   return (
@@ -59,14 +59,14 @@ export function NowPlayingQueueSheet({ open, onClose, children }: NowPlayingQueu
               top: `calc(${theme.layout.appBarHeight} + ${inset})`,
               bottom: `calc(${theme.layout.footerClearance} + ${inset})`,
               right: inset,
-              height: 'auto',
+              height: "auto",
               width: `calc(100% - (${inset}) * 2)`,
               maxWidth: theme.layout.contentMaxWidth,
               borderRadius: theme.layout.radiusLg,
-              overflow: 'hidden',
-              display: 'flex',
-              flexDirection: 'column',
-              bgcolor: 'background.default',
+              overflow: "hidden",
+              display: "flex",
+              flexDirection: "column",
+              bgcolor: "background.default",
             };
           },
         },
@@ -76,14 +76,14 @@ export function NowPlayingQueueSheet({ open, onClose, children }: NowPlayingQueu
         data-testid="now-playing-queue-sheet"
         className="page-narrow no-touch-callout"
         sx={{
-          boxSizing: 'border-box',
-          width: '100%',
-          maxWidth: 'var(--td-content-max-width)',
-          mx: 'auto',
-          height: '100%',
+          boxSizing: "border-box",
+          width: "100%",
+          maxWidth: "var(--td-content-max-width)",
+          mx: "auto",
+          height: "100%",
           minHeight: 0,
-          display: 'flex',
-          flexDirection: 'column',
+          display: "flex",
+          flexDirection: "column",
           px: 2,
           pt: 2,
           pb: 2,

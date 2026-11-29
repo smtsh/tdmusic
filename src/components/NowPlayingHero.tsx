@@ -1,35 +1,35 @@
-import { useState } from 'react';
-import { Link } from '@tanstack/react-router';
-import Alert from '@mui/material/Alert';
-import Box from '@mui/material/Box';
-import IconButton from '@mui/material/IconButton';
-import Slider from '@mui/material/Slider';
-import Typography from '@mui/material/Typography';
-import AlbumIcon from '@mui/icons-material/Album';
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
-import PauseIcon from '@mui/icons-material/Pause';
-import PlayArrowIcon from '@mui/icons-material/PlayArrow';
-import QueueMusicIcon from '@mui/icons-material/QueueMusic';
-import RepeatIcon from '@mui/icons-material/Repeat';
-import RepeatOneIcon from '@mui/icons-material/RepeatOne';
-import ShuffleIcon from '@mui/icons-material/Shuffle';
-import SkipNextIcon from '@mui/icons-material/SkipNext';
-import SkipPreviousIcon from '@mui/icons-material/SkipPrevious';
-import { useTranslation } from 'react-i18next';
+import { useState } from "react";
+import { Link } from "@tanstack/react-router";
+import Alert from "@mui/material/Alert";
+import Box from "@mui/material/Box";
+import IconButton from "@mui/material/IconButton";
+import Slider from "@mui/material/Slider";
+import Typography from "@mui/material/Typography";
+import AlbumIcon from "@mui/icons-material/Album";
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
+import PauseIcon from "@mui/icons-material/Pause";
+import PlayArrowIcon from "@mui/icons-material/PlayArrow";
+import QueueMusicIcon from "@mui/icons-material/QueueMusic";
+import RepeatIcon from "@mui/icons-material/Repeat";
+import RepeatOneIcon from "@mui/icons-material/RepeatOne";
+import ShuffleIcon from "@mui/icons-material/Shuffle";
+import SkipNextIcon from "@mui/icons-material/SkipNext";
+import SkipPreviousIcon from "@mui/icons-material/SkipPrevious";
+import { useTranslation } from "react-i18next";
 
-import { CoverImg } from '@/components/CoverImg';
-import { TrackInfoDialog } from '@/components/TrackInfoDialog';
-import { useTrackDownload } from '@/hooks/useTrackDownload';
-import { localizeAlbumName, localizeArtistName } from '@/lib/catalog/displayLabels';
-import type { DisplayTrack } from '@/lib/catalog/catalogIndex';
-import type { RepeatMode } from '@/lib/playback/playerLogic';
-import { artistAlbumPath, artistAlbumsPath } from '@/lib/routes/artistRoutes';
+import { CoverImg } from "@/components/CoverImg";
+import { TrackInfoDialog } from "@/components/TrackInfoDialog";
+import { useTrackDownload } from "@/hooks/useTrackDownload";
+import { localizeAlbumName, localizeArtistName } from "@/lib/catalog/displayLabels";
+import type { DisplayTrack } from "@/lib/catalog/catalogIndex";
+import type { RepeatMode } from "@/lib/playback/playerLogic";
+import { artistAlbumPath, artistAlbumsPath } from "@/lib/routes/artistRoutes";
 
 function formatTime(sec: number) {
-  if (!Number.isFinite(sec)) return '0:00';
+  if (!Number.isFinite(sec)) return "0:00";
   const m = Math.floor(sec / 60);
   const s = Math.floor(sec % 60);
-  return `${m}:${s.toString().padStart(2, '0')}`;
+  return `${m}:${s.toString().padStart(2, "0")}`;
 }
 
 export type NowPlayingHeroProps = {
@@ -70,14 +70,14 @@ export function NowPlayingHero({
   if (!current) {
     return (
       <Alert severity="info" sx={{ mb: 3 }}>
-        {t('player.empty')}
+        {t("player.empty")}
       </Alert>
     );
   }
 
   const progress = duration ? (currentTime / duration) * 100 : 0;
   const RepeatModeIcon =
-    repeatMode === 'one' ? RepeatOneIcon : repeatMode === 'all' ? RepeatIcon : RepeatIcon;
+    repeatMode === "one" ? RepeatOneIcon : repeatMode === "all" ? RepeatIcon : RepeatIcon;
 
   function onSeek(_event: Event, value: number | number[]) {
     const pct = Array.isArray(value) ? value[0]! : value;
@@ -86,18 +86,18 @@ export function NowPlayingHero({
   }
 
   return (
-    <Box className="player-hero" sx={{ textAlign: 'center' }}>
+    <Box className="player-hero" sx={{ textAlign: "center" }}>
       <Box
         className="cover-wrap"
         sx={{
-          mx: 'auto',
+          mx: "auto",
           mb: 2,
           maxWidth: (theme) => theme.layout.coverMaxWidth,
-          borderRadius: 'var(--td-radius-lg)',
-          overflow: 'hidden',
-          boxShadow: 'var(--td-cover-shadow)',
-          animation: 'td-album-rise 0.45s ease',
-          '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
+          borderRadius: "var(--td-radius-lg)",
+          overflow: "hidden",
+          boxShadow: "var(--td-cover-shadow)",
+          animation: "td-album-rise 0.45s ease",
+          "@media (prefers-reduced-motion: reduce)": { animation: "none" },
         }}
       >
         {current.displayCover || downloading ? (
@@ -111,11 +111,11 @@ export function NowPlayingHero({
           <Box
             className="cover-fallback"
             sx={{
-              aspectRatio: '1',
-              display: 'grid',
-              placeItems: 'center',
+              aspectRatio: "1",
+              display: "grid",
+              placeItems: "center",
               background: `linear-gradient(145deg, var(--td-cover-start), var(--td-cover-end))`,
-              color: 'rgba(232, 241, 240, 0.7)',
+              color: "rgba(232, 241, 240, 0.7)",
             }}
           >
             <AlbumIcon sx={{ fontSize: 72 }} />
@@ -132,24 +132,24 @@ export function NowPlayingHero({
           to={artistAlbumsPath(current.displayArtist)}
           className="meta-link"
           sx={{
-            color: 'inherit',
-            textDecoration: 'none',
-            '&:hover': { textDecoration: 'underline' },
+            color: "inherit",
+            textDecoration: "none",
+            "&:hover": { textDecoration: "underline" },
           }}
         >
           {localizeArtistName(current.displayArtist, t)}
         </Box>
         {current.displayAlbum ? (
           <>
-            {' · '}
+            {" · "}
             <Box
               component={Link}
               to={artistAlbumPath(current.displayArtist, current.displayAlbum)}
               className="meta-link"
               sx={{
-                color: 'inherit',
-                textDecoration: 'none',
-                '&:hover': { textDecoration: 'underline' },
+                color: "inherit",
+                textDecoration: "none",
+                "&:hover": { textDecoration: "underline" },
               }}
             >
               {localizeAlbumName(current.displayAlbum, t)}
@@ -168,9 +168,9 @@ export function NowPlayingHero({
       />
       <Box
         sx={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          typography: 'caption',
+          display: "flex",
+          justifyContent: "space-between",
+          typography: "caption",
           mb: 2,
         }}
       >
@@ -180,24 +180,24 @@ export function NowPlayingHero({
 
       <Box
         className="controls"
-        sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 0.5 }}
+        sx={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 0.5 }}
       >
         <IconButton
           data-testid="now-playing-track-info"
           size="small"
           color="default"
           onClick={() => setInfoTrackId(current.id)}
-          aria-label={t('trackInfo.open')}
+          aria-label={t("trackInfo.open")}
         >
           <InfoOutlinedIcon />
         </IconButton>
         <IconButton
           size="small"
-          color={repeatMode === 'off' ? 'default' : 'secondary'}
+          color={repeatMode === "off" ? "default" : "secondary"}
           onClick={toggleRepeat}
           aria-label="Repeat"
         >
-          <RepeatModeIcon sx={{ opacity: repeatMode === 'off' ? 0.5 : 1 }} />
+          <RepeatModeIcon sx={{ opacity: repeatMode === "off" ? 0.5 : 1 }} />
         </IconButton>
         <IconButton size="large" onClick={prev} aria-label="Previous">
           <SkipPreviousIcon fontSize="large" />
@@ -206,13 +206,13 @@ export function NowPlayingHero({
           color="secondary"
           size="large"
           onClick={togglePlay}
-          aria-label={playing ? 'Pause' : 'Play'}
+          aria-label={playing ? "Pause" : "Play"}
           sx={{
-            bgcolor: 'secondary.main',
-            color: 'secondary.contrastText',
-            '&:hover': { bgcolor: 'secondary.dark' },
-            transition: 'transform 0.15s ease',
-            '&:active': { transform: 'scale(0.94)' },
+            bgcolor: "secondary.main",
+            color: "secondary.contrastText",
+            "&:hover": { bgcolor: "secondary.dark" },
+            transition: "transform 0.15s ease",
+            "&:active": { transform: "scale(0.94)" },
           }}
         >
           {playing ? <PauseIcon fontSize="large" /> : <PlayArrowIcon fontSize="large" />}
@@ -222,7 +222,7 @@ export function NowPlayingHero({
         </IconButton>
         <IconButton
           size="small"
-          color={shuffle ? 'secondary' : 'default'}
+          color={shuffle ? "secondary" : "default"}
           onClick={toggleShuffle}
           aria-label="Shuffle"
         >
@@ -232,7 +232,7 @@ export function NowPlayingHero({
           size="small"
           color="default"
           onClick={onOpenQueue}
-          aria-label={t('player.openQueue')}
+          aria-label={t("player.openQueue")}
         >
           <QueueMusicIcon />
         </IconButton>

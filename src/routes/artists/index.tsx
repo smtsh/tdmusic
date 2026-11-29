@@ -1,18 +1,18 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
-import ListItemButton from '@mui/material/ListItemButton';
-import ListItemIcon from '@mui/material/ListItemIcon';
-import ListItemText from '@mui/material/ListItemText';
-import ChevronRightIcon from '@mui/icons-material/ChevronRight';
-import PersonIcon from '@mui/icons-material/Person';
-import { useTranslation } from 'react-i18next';
+import { createFileRoute, Link } from "@tanstack/react-router";
+import ListItemButton from "@mui/material/ListItemButton";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import ListItemText from "@mui/material/ListItemText";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
+import PersonIcon from "@mui/icons-material/Person";
+import { useTranslation } from "react-i18next";
 
-import { CatalogPageShell } from '@/components/CatalogPageShell';
-import { VirtualRowList } from '@/components/VirtualRowList';
-import { localizeArtistName } from '@/lib/catalog/displayLabels';
-import { artistAlbumsPath } from '@/lib/routes/artistRoutes';
-import { selectArtists, useCatalogStore } from '@/stores/catalog';
+import { CatalogPageShell } from "@/components/CatalogPageShell";
+import { VirtualRowList } from "@/components/VirtualRowList";
+import { localizeArtistName } from "@/lib/catalog/displayLabels";
+import { artistAlbumsPath } from "@/lib/routes/artistRoutes";
+import { selectArtists, useCatalogStore } from "@/stores/catalog";
 
-export const Route = createFileRoute('/artists/')({
+export const Route = createFileRoute("/artists/")({
   component: ArtistsPage,
 });
 
@@ -42,7 +42,7 @@ function ArtistsPage() {
             </ListItemIcon>
             <ListItemText
               primary={localizeArtistName(group.name, t)}
-              secondary={t('artist.trackCount', { count: group.tracks.length })}
+              secondary={t("artist.trackCount", { count: group.tracks.length })}
             />
             <ChevronRightIcon />
           </ListItemButton>

@@ -1,10 +1,10 @@
 import {
   createPlaybackTransport,
   type PlaybackTransportDeps,
-} from '@/lib/playback/playbackTransport';
-import type { PlaybackAudioElement } from '@/lib/playback/playbackSession';
+} from "@/lib/playback/playbackTransport";
+import type { PlaybackAudioElement } from "@/lib/playback/playbackSession";
 
-export type PlaybackRuntimePorts = Omit<PlaybackTransportDeps, 'getAudio'>;
+export type PlaybackRuntimePorts = Omit<PlaybackTransportDeps, "getAudio">;
 
 /**
  * Framework-agnostic playback composition: bind player/catalog/cache ports to one

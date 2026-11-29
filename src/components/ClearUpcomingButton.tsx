@@ -1,6 +1,6 @@
-import Button from '@mui/material/Button';
-import PlaylistRemoveIcon from '@mui/icons-material/PlaylistRemove';
-import { useTranslation } from 'react-i18next';
+import Button from "@mui/material/Button";
+import PlaylistRemoveIcon from "@mui/icons-material/PlaylistRemove";
+import { useTranslation } from "react-i18next";
 
 type ClearUpcomingButtonProps = {
   onClick: () => void;
@@ -17,7 +17,7 @@ export function ClearUpcomingButton({ onClick }: ClearUpcomingButtonProps) {
       sx={{ flexShrink: 0 }}
       onClick={onClick}
     >
-      {t('player.clearUpcoming')}
+      {t("player.clearUpcoming")}
     </Button>
   );
 }

@@ -3,7 +3,7 @@ import {
   type CatalogError,
   type MusicTrack,
   type NormalizedPlaylist,
-} from './normalizeCatalog';
+} from "./normalizeCatalog";
 
 export type NormalizedCatalog = {
   tracks: MusicTrack[];

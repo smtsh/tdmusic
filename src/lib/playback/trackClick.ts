@@ -1,15 +1,15 @@
-import { insertAfterCurrent, mapOccurrenceIndex } from './playerLogic';
-import type { QueueSession } from './queueSession';
+import { insertAfterCurrent, mapOccurrenceIndex } from "./playerLogic";
+import type { QueueSession } from "./queueSession";
 
 export type TrackClickResult =
-  | { kind: 'noop' }
-  | { kind: 'playFrom' }
-  | { kind: 'resume' }
-  | { kind: 'playIndex'; index: number }
-  | { kind: 'insertAndPlay'; index: number }
-  | { kind: 'queueNext' }
-  | { kind: 'moveNext'; index: number }
-  | { kind: 'alreadyNext' };
+  | { kind: "noop" }
+  | { kind: "playFrom" }
+  | { kind: "resume" }
+  | { kind: "playIndex"; index: number }
+  | { kind: "insertAndPlay"; index: number }
+  | { kind: "queueNext" }
+  | { kind: "moveNext"; index: number }
+  | { kind: "alreadyNext" };
 
 /** Row click: queue next while audio is active; start the clicked track when paused. */
 export function clickTrack(
@@ -19,21 +19,21 @@ export function clickTrack(
   playbackActive: boolean,
 ): TrackClickResult {
   const id = sourceIds[index];
-  if (!id) return { kind: 'noop' };
-  if (session.queue.length === 0 || !session.currentId) return { kind: 'playFrom' };
+  if (!id) return { kind: "noop" };
+  if (session.queue.length === 0 || !session.currentId) return { kind: "playFrom" };
   if (id === session.currentId) {
-    return playbackActive ? { kind: 'noop' } : { kind: 'resume' };
+    return playbackActive ? { kind: "noop" } : { kind: "resume" };
   }
   const upcomingIndex = session.currentIndex + 1;
   if (session.queue[upcomingIndex] === id) {
-    return playbackActive ? { kind: 'alreadyNext' } : { kind: 'playIndex', index: upcomingIndex };
+    return playbackActive ? { kind: "alreadyNext" } : { kind: "playIndex", index: upcomingIndex };
   }
   if (playbackActive) {
     const existing = closestQueuedIndex(session.queue, session.currentIndex, id);
-    if (existing >= 0) return { kind: 'moveNext', index: existing };
-    return { kind: 'queueNext' };
+    if (existing >= 0) return { kind: "moveNext", index: existing };
+    return { kind: "queueNext" };
   }
-  return { kind: 'insertAndPlay', index: upcomingIndex };
+  return { kind: "insertAndPlay", index: upcomingIndex };
 }
 
 /** Nearest other copy of `id`. On a tie, the upcoming occurrence wins. */

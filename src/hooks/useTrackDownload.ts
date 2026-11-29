@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 import {
   isTrackDownloading,
   subscribeCacheDownloads,
   trackDownloadPercent,
-} from '@/lib/cache/musicCache';
-import type { DisplayTrack } from '@/lib/catalog/catalogIndex';
+} from "@/lib/cache/musicCache";
+import type { DisplayTrack } from "@/lib/catalog/catalogIndex";
 
 export function useTrackDownload(track: DisplayTrack | null | undefined) {
   const [downloading, setDownloading] = useState(() => (track ? isTrackDownloading(track) : false));

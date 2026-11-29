@@ -1,12 +1,12 @@
-import { useMemo, useState } from 'react';
-import Container from '@mui/material/Container';
+import { useMemo, useState } from "react";
+import Container from "@mui/material/Container";
 
-import { NowPlayingHero } from '@/components/NowPlayingHero';
-import { NowPlayingQueue } from '@/components/NowPlayingQueue';
-import { NowPlayingQueueSheet } from '@/components/NowPlayingQueueSheet';
-import type { DisplayTrack } from '@/lib/catalog/catalogIndex';
-import { selectTrackById, useCatalogStore } from '@/stores/catalog';
-import { usePlayerStore } from '@/stores/player';
+import { NowPlayingHero } from "@/components/NowPlayingHero";
+import { NowPlayingQueue } from "@/components/NowPlayingQueue";
+import { NowPlayingQueueSheet } from "@/components/NowPlayingQueueSheet";
+import type { DisplayTrack } from "@/lib/catalog/catalogIndex";
+import { selectTrackById, useCatalogStore } from "@/stores/catalog";
+import { usePlayerStore } from "@/stores/player";
 
 export function NowPlayingPage() {
   const trackById = useCatalogStore(selectTrackById);
@@ -47,10 +47,10 @@ export function NowPlayingPage() {
       data-testid="now-playing-page"
       className="page-narrow no-touch-callout"
       sx={{
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center",
       }}
     >
       <NowPlayingHero

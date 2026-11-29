@@ -1,4 +1,4 @@
-import { useEffect, useState, type RefObject } from 'react';
+import { useEffect, useState, type RefObject } from "react";
 
 /** IntersectionObserver visibility for lazy cover loading. */
 export function useLazyLoad(ref: RefObject<Element | null>, eager = false) {
@@ -14,7 +14,7 @@ export function useLazyLoad(ref: RefObject<Element | null>, eager = false) {
       setVisible(true);
       return;
     }
-    if (typeof IntersectionObserver === 'undefined') {
+    if (typeof IntersectionObserver === "undefined") {
       setVisible(true);
       return;
     }
@@ -25,7 +25,7 @@ export function useLazyLoad(ref: RefObject<Element | null>, eager = false) {
           observer.disconnect();
         }
       },
-      { rootMargin: '100px' },
+      { rootMargin: "100px" },
     );
     observer.observe(el);
     return () => observer.disconnect();

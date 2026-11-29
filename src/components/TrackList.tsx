@@ -1,7 +1,7 @@
-import List from '@mui/material/List';
+import List from "@mui/material/List";
 
-import { TrackListItem } from '@/components/TrackListItem';
-import type { DisplayTrack } from '@/lib/catalog/catalogIndex';
+import { TrackListItem } from "@/components/TrackListItem";
+import type { DisplayTrack } from "@/lib/catalog/catalogIndex";
 
 export type TrackListProps = {
   tracks: DisplayTrack[];
@@ -19,7 +19,7 @@ export function TrackList({
   onAddToQueue,
 }: TrackListProps) {
   return (
-    <List sx={{ bgcolor: 'transparent', py: 0 }}>
+    <List sx={{ bgcolor: "transparent", py: 0 }}>
       {tracks.map((track, index) => (
         <TrackListItem
           key={track.id}

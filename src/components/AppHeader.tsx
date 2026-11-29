@@ -1,21 +1,21 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
-import IconButton from '@mui/material/IconButton';
-import Toolbar from '@mui/material/Toolbar';
-import MenuIcon from '@mui/icons-material/Menu';
-import { Link, useRouterState } from '@tanstack/react-router';
-import { useTranslation } from 'react-i18next';
+import { useCallback, useEffect, useRef, useState } from "react";
+import AppBar from "@mui/material/AppBar";
+import Box from "@mui/material/Box";
+import IconButton from "@mui/material/IconButton";
+import Toolbar from "@mui/material/Toolbar";
+import MenuIcon from "@mui/icons-material/Menu";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
 
-import brandIconUrl from '@/assets/brand-icon.png';
-import { AppDesktopNav, type DesktopMenuState } from '@/components/nav/AppDesktopNav';
-import { AppNavBreadcrumbs } from '@/components/nav/AppNavBreadcrumbs';
-import { AppNavDrawer } from '@/components/nav/AppNavDrawer';
-import { FeedbackConfirmDialog } from '@/components/nav/FeedbackConfirmDialog';
-import { GITHUB_ISSUES_URL, moreChildPaths } from '@/components/nav/navConfig';
-import i18n from '@/i18n';
-import { writeStoredLocale, type AppLocale } from '@/lib/locale';
-import { shouldCollapseNav } from '@/lib/navLayout';
+import brandIconUrl from "@/assets/brand-icon.png";
+import { AppDesktopNav, type DesktopMenuState } from "@/components/nav/AppDesktopNav";
+import { AppNavBreadcrumbs } from "@/components/nav/AppNavBreadcrumbs";
+import { AppNavDrawer } from "@/components/nav/AppNavDrawer";
+import { FeedbackConfirmDialog } from "@/components/nav/FeedbackConfirmDialog";
+import { GITHUB_ISSUES_URL, moreChildPaths } from "@/components/nav/navConfig";
+import i18n from "@/i18n";
+import { writeStoredLocale, type AppLocale } from "@/lib/locale";
+import { shouldCollapseNav } from "@/lib/navLayout";
 
 export function AppHeader() {
   const { t, i18n: i18nInstance } = useTranslation();
@@ -30,7 +30,7 @@ export function AppHeader() {
   const leftClusterRef = useRef<HTMLDivElement | null>(null);
   const desktopNavRef = useRef<HTMLElement | null>(null);
 
-  const locale = (i18nInstance.language?.startsWith('zh') ? 'zh' : 'en') as AppLocale;
+  const locale = (i18nInstance.language?.startsWith("zh") ? "zh" : "en") as AppLocale;
   const moreGroupActive = moreChildPaths.includes(pathname);
 
   const updateCompactNav = useCallback(() => {
@@ -44,7 +44,7 @@ export function AppHeader() {
 
   useEffect(() => {
     const toolbar = toolbarRef.current;
-    if (!toolbar || typeof ResizeObserver === 'undefined') {
+    if (!toolbar || typeof ResizeObserver === "undefined") {
       updateCompactNav();
       return;
     }
@@ -80,7 +80,7 @@ export function AppHeader() {
 
   function confirmOpenFeedback() {
     setConfirmFeedbackOpen(false);
-    window.open(GITHUB_ISSUES_URL, '_blank', 'noopener,noreferrer');
+    window.open(GITHUB_ISSUES_URL, "_blank", "noopener,noreferrer");
   }
 
   return (
@@ -119,14 +119,14 @@ export function AppHeader() {
         <Toolbar
           ref={toolbarRef}
           className="toolbar-content"
-          sx={{ alignItems: 'center', gap: 0.5, minHeight: 64 }}
+          sx={{ alignItems: "center", gap: 0.5, minHeight: 64 }}
         >
           <Box
             ref={leftClusterRef}
             data-testid="header-left"
             sx={{
-              display: 'flex',
-              alignItems: 'center',
+              display: "flex",
+              alignItems: "center",
               flexGrow: 0,
               flexShrink: 1,
               minWidth: 0,
@@ -136,12 +136,12 @@ export function AppHeader() {
               className="brand flex-grow-0 flex-shrink-0"
               sx={{
                 fontWeight: 700,
-                letterSpacing: '0.04em',
+                letterSpacing: "0.04em",
                 flexGrow: 0,
                 flexShrink: 0,
-                color: 'secondary.main',
-                alignSelf: 'center',
-                minWidth: 'max-content',
+                color: "secondary.main",
+                alignSelf: "center",
+                minWidth: "max-content",
               }}
             >
               <Box
@@ -150,14 +150,14 @@ export function AppHeader() {
                 data-testid="brand-title"
                 className="brand-mark header-centerline"
                 sx={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
+                  display: "inline-flex",
+                  alignItems: "center",
                   gap: 1,
-                  whiteSpace: 'nowrap',
+                  whiteSpace: "nowrap",
                   lineHeight: 1.25,
-                  height: '2.25rem',
-                  color: 'inherit',
-                  textDecoration: 'none',
+                  height: "2.25rem",
+                  color: "inherit",
+                  textDecoration: "none",
                 }}
               >
                 <Box
@@ -167,31 +167,31 @@ export function AppHeader() {
                   width={28}
                   height={28}
                   alt=""
-                  sx={{ display: 'block', borderRadius: 'var(--td-radius-md)', flexShrink: 0 }}
+                  sx={{ display: "block", borderRadius: "var(--td-radius-md)", flexShrink: 0 }}
                 />
                 tdmusic
                 <Box
                   component="span"
                   data-testid="brand-beta"
                   sx={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
                     ml: 0.25,
                     px: 0.7,
                     py: 0.1,
                     borderRadius: 0.5,
-                    fontSize: '0.5rem',
+                    fontSize: "0.5rem",
                     fontWeight: 700,
-                    letterSpacing: '0.06em',
+                    letterSpacing: "0.06em",
                     lineHeight: 1.2,
-                    textTransform: 'uppercase',
-                    color: 'secondary.contrastText',
-                    bgcolor: 'rgba(255, 193, 7, 0.85)',
+                    textTransform: "uppercase",
+                    color: "secondary.contrastText",
+                    bgcolor: "rgba(255, 193, 7, 0.85)",
                     flexShrink: 0,
                   }}
                 >
-                  {t('nav.beta')}
+                  {t("nav.beta")}
                 </Box>
               </Box>
             </Box>
@@ -205,9 +205,9 @@ export function AppHeader() {
             <IconButton
               data-testid="nav-menu-toggle"
               className="header-centerline"
-              aria-label={t('nav.openMenu')}
+              aria-label={t("nav.openMenu")}
               onClick={() => setDrawerOpen((open) => !open)}
-              sx={{ alignSelf: 'center', width: '2.25rem', height: '2.25rem' }}
+              sx={{ alignSelf: "center", width: "2.25rem", height: "2.25rem" }}
             >
               <MenuIcon />
             </IconButton>

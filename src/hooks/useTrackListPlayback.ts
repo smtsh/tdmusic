@@ -1,9 +1,9 @@
-import i18n from '@/i18n';
-import { useNoticeStore } from '@/stores/notice';
-import { usePlayerStore } from '@/stores/player';
+import i18n from "@/i18n";
+import { useNoticeStore } from "@/stores/notice";
+import { usePlayerStore } from "@/stores/player";
 
 function notifyAddedToPlayNext() {
-  useNoticeStore.getState().show(i18n.t('player.addedToPlayNext'));
+  useNoticeStore.getState().show(i18n.t("player.addedToPlayNext"));
 }
 
 /** Play helpers bound to a source id list. Catalog load lives on the root route. */

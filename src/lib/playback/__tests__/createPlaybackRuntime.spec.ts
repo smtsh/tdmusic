@@ -1,7 +1,7 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from "vitest";
 
-import { createPlaybackRuntime } from '../createPlaybackRuntime';
-import type { PlaybackAudioElement } from '../playbackSession';
+import { createPlaybackRuntime } from "../createPlaybackRuntime";
+import type { PlaybackAudioElement } from "../playbackSession";
 
 function noop() {
   return vi.fn<() => void>();
@@ -9,7 +9,7 @@ function noop() {
 
 function makeAudio(): PlaybackAudioElement {
   return {
-    src: '',
+    src: "",
     currentTime: 0,
     duration: 0,
     loop: false,
@@ -18,28 +18,28 @@ function makeAudio(): PlaybackAudioElement {
     load: vi.fn<() => void>(),
     play: vi.fn<() => Promise<void>>().mockResolvedValue(undefined),
     pause: vi.fn<() => void>(),
-    addEventListener: vi.fn<PlaybackAudioElement['addEventListener']>(),
-    removeEventListener: vi.fn<PlaybackAudioElement['removeEventListener']>(),
+    addEventListener: vi.fn<PlaybackAudioElement["addEventListener"]>(),
+    removeEventListener: vi.fn<PlaybackAudioElement["removeEventListener"]>(),
   };
 }
 
-describe('createPlaybackRuntime', () => {
-  it('loads the current track through bound ports', async () => {
+describe("createPlaybackRuntime", () => {
+  it("loads the current track through bound ports", async () => {
     const audio = makeAudio();
-    const resolvePlayableUrl = vi.fn<(path: string, id: string) => Promise<string>>(async () => {
-      return 'blob:t1';
-    });
+    const resolvePlayableUrl = vi.fn<(path: string, id: string) => Promise<string>>(() =>
+      Promise.resolve("blob:t1"),
+    );
     const runtime = createPlaybackRuntime(() => audio, {
-      getCurrentId: () => 't1',
+      getCurrentId: () => "t1",
       getQueueLength: () => 1,
       getSeekTo: () => null,
       getPendingPlay: () => false,
-      getRepeatMode: () => 'off',
+      getRepeatMode: () => "off",
       clearSeekTo: noop(),
       pause: noop(),
       skip: noop(),
       onEnded: noop(),
-      getTrack: (id) => (id === 't1' ? { id: 't1', url: '/t1.mp3', volumeRatio: 100 } : undefined),
+      getTrack: (id) => (id === "t1" ? { id: "t1", url: "/t1.mp3", volumeRatio: 100 } : undefined),
       setPlaying: vi.fn<(playing: boolean) => void>(),
       clearPendingPlay: noop(),
       flushPersist: noop(),
@@ -54,7 +54,7 @@ describe('createPlaybackRuntime', () => {
     });
 
     await runtime.loadCurrent();
-    expect(resolvePlayableUrl).toHaveBeenCalledWith('/t1.mp3', 't1');
-    expect(audio.src).toBe('blob:t1');
+    expect(resolvePlayableUrl).toHaveBeenCalledWith("/t1.mp3", "t1");
+    expect(audio.src).toBe("blob:t1");
   });
 });

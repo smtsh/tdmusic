@@ -1,13 +1,13 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import Box from '@mui/material/Box';
-import { useVirtualizer } from '@tanstack/react-virtual';
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import Box from "@mui/material/Box";
+import { useVirtualizer } from "@tanstack/react-virtual";
 
-import { useVirtualListHost } from '@/hooks/useVirtualListHost';
+import { useVirtualListHost } from "@/hooks/useVirtualListHost";
 import {
   alignStartScrollOffset,
   capVirtualListHeight,
   virtualListNeedsScroll,
-} from '@/lib/virtualListHeight';
+} from "@/lib/virtualListHeight";
 
 export type VirtualRowListProps<T> = {
   items: readonly T[];
@@ -33,7 +33,7 @@ export function VirtualRowList<T>({
   overscan = 8,
   fillHost = false,
   height,
-  listClassName = 'virtual-list',
+  listClassName = "virtual-list",
   hostClassName,
   scrollToIndex = null,
 }: VirtualRowListProps<T>) {
@@ -57,14 +57,14 @@ export function VirtualRowList<T>({
       if (!element) return;
       const notify = () => {
         const measured = element.clientHeight;
-        const fallback = typeof listHeight === 'number' ? listHeight : 0;
+        const fallback = typeof listHeight === "number" ? listHeight : 0;
         callback({
           width: element.clientWidth || 800,
           height: measured > 0 ? measured : fallback,
         });
       };
       notify();
-      if (typeof ResizeObserver === 'undefined') return;
+      if (typeof ResizeObserver === "undefined") return;
       const observer = new ResizeObserver(() => notify());
       observer.observe(element);
       return () => observer.disconnect();
@@ -97,7 +97,7 @@ export function VirtualRowList<T>({
       const viewport =
         scrollParent.clientHeight > 0
           ? scrollParent.clientHeight
-          : typeof listHeight === 'number'
+          : typeof listHeight === "number"
             ? listHeight
             : 0;
       // Wait for a measured viewport; scrolling early can clamp to 0 (Firefox).
@@ -131,24 +131,24 @@ export function VirtualRowList<T>({
   const scroller = (
     <Box
       ref={setScrollParent}
-      className={`${listClassName}${listFlush ? ` ${listClassName}--flush` : ''}`}
+      className={`${listClassName}${listFlush ? ` ${listClassName}--flush` : ""}`}
       sx={{
         height: listHeight,
-        overflowY: listFlush ? 'hidden' : 'auto',
-        overflowAnchor: 'none',
-        bgcolor: 'transparent',
-        position: 'relative',
+        overflowY: listFlush ? "hidden" : "auto",
+        overflowAnchor: "none",
+        bgcolor: "transparent",
+        position: "relative",
       }}
     >
-      <Box sx={{ height: rowVirtualizer.getTotalSize(), width: '100%', position: 'relative' }}>
+      <Box sx={{ height: rowVirtualizer.getTotalSize(), width: "100%", position: "relative" }}>
         {rowVirtualizer.getVirtualItems().map((virtualRow) => {
           const item = items[virtualRow.index];
           if (item === undefined) return null;
           const rowStyle: CSSProperties = {
-            position: 'absolute',
+            position: "absolute",
             top: 0,
             left: 0,
-            width: '100%',
+            width: "100%",
             height: `${virtualRow.size}px`,
             transform: `translateY(${virtualRow.start}px)`,
           };
@@ -167,8 +167,8 @@ export function VirtualRowList<T>({
   return (
     <Box
       ref={listHostRef}
-      className={hostClassName ? `list-host ${hostClassName}` : 'list-host'}
-      sx={{ flex: '1 1 auto', minHeight: 0 }}
+      className={hostClassName ? `list-host ${hostClassName}` : "list-host"}
+      sx={{ flex: "1 1 auto", minHeight: 0 }}
     >
       {scroller}
     </Box>

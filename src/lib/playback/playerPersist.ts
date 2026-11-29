@@ -2,7 +2,7 @@ import {
   PLAYER_STORAGE_KEY,
   serializePlayerState,
   type PersistedPlayerState,
-} from './playerStateCodec';
+} from "./playerStateCodec";
 
 export function createPlayerPersist(options: {
   getPayload: () => PersistedPlayerState;

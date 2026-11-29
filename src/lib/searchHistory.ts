@@ -1,6 +1,6 @@
-import { getItem, setItem, type ClientStorage } from './clientStorage';
+import { getItem, setItem, type ClientStorage } from "./clientStorage";
 
-export const SEARCH_HISTORY_KEY = 'tdmusic.searchHistory';
+export const SEARCH_HISTORY_KEY = "tdmusic.searchHistory";
 export const MAX_SEARCH_HISTORY = 10;
 
 function parseHistory(raw: string | null): string[] {
@@ -8,7 +8,7 @@ function parseHistory(raw: string | null): string[] {
   try {
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter((item): item is string => typeof item === 'string');
+    return parsed.filter((item): item is string => typeof item === "string");
   } catch {
     return [];
   }

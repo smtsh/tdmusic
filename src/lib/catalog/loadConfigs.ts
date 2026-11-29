@@ -1,7 +1,7 @@
-import { getItem, removeItem, setItem, type ClientStorage } from '../clientStorage';
-import { resolveConfigUrl } from './configUrl';
+import { getItem, removeItem, setItem, type ClientStorage } from "../clientStorage";
+import { resolveConfigUrl } from "./configUrl";
 
-export const CONFIGS_CACHE_KEY = 'tdmusic.configs';
+export const CONFIGS_CACHE_KEY = "tdmusic.configs";
 
 type ConfigsCachePayload = {
   url: string;
@@ -13,10 +13,10 @@ function readConfigsCache(storage: ClientStorage): ConfigsCachePayload | null {
   if (raw == null) return null;
   try {
     const parsed: unknown = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
     const record = parsed as Record<string, unknown>;
-    if (typeof record.url !== 'string') return null;
-    if (!('data' in record)) return null;
+    if (typeof record.url !== "string") return null;
+    if (!("data" in record)) return null;
     return { url: record.url, data: record.data };
   } catch {
     return null;
@@ -32,7 +32,7 @@ export function clearCachedConfigs(storage: ClientStorage = localStorage): void 
 }
 
 async function fetchConfigs(url: string, fetchImpl: typeof fetch): Promise<unknown> {
-  const response = await fetchImpl(url, { cache: 'reload' });
+  const response = await fetchImpl(url, { cache: "reload" });
   if (!response.ok) {
     throw new Error(`Failed to load configs: ${response.status}`);
   }

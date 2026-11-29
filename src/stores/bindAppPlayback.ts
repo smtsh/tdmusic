@@ -1,16 +1,16 @@
-import { TdLog } from 'tdkit';
+import { TdLog } from "tdkit";
 
-import { releaseAudioBlobUrlsExcept } from '@/lib/cache/musicCache';
-import { createBackgroundPrefetch } from '@/lib/playback/backgroundPrefetch';
-import { createPlaybackRuntime } from '@/lib/playback/createPlaybackRuntime';
-import { createPlayHistoryRecorder } from '@/lib/playback/playHistoryRecorder';
-import { savePlayRecord } from '@/lib/playback/playHistoryStore';
-import { prefetchUpcoming } from '@/lib/playback/prefetchUpcoming';
-import { syncMediaSession, type MediaSessionSyncOptions } from '@/lib/playback/mediaSession';
-import { resolvePlayableUrl } from '@/lib/playback/resolvePlayableUrl';
-import { createVolumeGainController } from '@/lib/playback/volumeGain';
-import { useCatalogStore } from '@/stores/catalog';
-import { usePlayerStore } from '@/stores/player';
+import { releaseAudioBlobUrlsExcept } from "@/lib/cache/musicCache";
+import { createBackgroundPrefetch } from "@/lib/playback/backgroundPrefetch";
+import { createPlaybackRuntime } from "@/lib/playback/createPlaybackRuntime";
+import { createPlayHistoryRecorder } from "@/lib/playback/playHistoryRecorder";
+import { savePlayRecord } from "@/lib/playback/playHistoryStore";
+import { prefetchUpcoming } from "@/lib/playback/prefetchUpcoming";
+import { syncMediaSession, type MediaSessionSyncOptions } from "@/lib/playback/mediaSession";
+import { resolvePlayableUrl } from "@/lib/playback/resolvePlayableUrl";
+import { createVolumeGainController } from "@/lib/playback/volumeGain";
+import { useCatalogStore } from "@/stores/catalog";
+import { usePlayerStore } from "@/stores/player";
 
 const playHistory = createPlayHistoryRecorder({ saveRecord: savePlayRecord });
 

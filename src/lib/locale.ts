@@ -1,8 +1,8 @@
-import { getItem, setItem, type ClientStorage } from './clientStorage';
+import { getItem, setItem, type ClientStorage } from "./clientStorage";
 
-export const LOCALE_KEY = 'tdmusic.locale';
-export const DEFAULT_LOCALE = 'en';
-export const SUPPORTED_LOCALES = ['en', 'zh'] as const;
+export const LOCALE_KEY = "tdmusic.locale";
+export const DEFAULT_LOCALE = "en";
+export const SUPPORTED_LOCALES = ["en", "zh"] as const;
 
 export type AppLocale = (typeof SUPPORTED_LOCALES)[number];
 

@@ -6,11 +6,11 @@ export function isRemotePath(path: string) {
 export function isSiteAbsolutePath(path: string) {
   const trimmed = path.trim();
   return (
-    trimmed.startsWith('/') &&
-    !trimmed.startsWith('//') &&
-    !trimmed.includes('..') &&
-    !trimmed.includes('\\') &&
-    !trimmed.includes('\0')
+    trimmed.startsWith("/") &&
+    !trimmed.startsWith("//") &&
+    !trimmed.includes("..") &&
+    !trimmed.includes("\\") &&
+    !trimmed.includes("\0")
   );
 }
 

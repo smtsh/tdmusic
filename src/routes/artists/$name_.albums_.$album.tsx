@@ -1,9 +1,9 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute } from "@tanstack/react-router";
 
-import { ArtistAlbumDetailPage } from '@/components/ArtistAlbumDetailPage';
-import { decodeRouteParam } from '@/lib/routes/routeParams';
+import { ArtistAlbumDetailPage } from "@/components/ArtistAlbumDetailPage";
+import { decodeRouteParam } from "@/lib/routes/routeParams";
 
-export const Route = createFileRoute('/artists/$name_/albums_/$album')({
+export const Route = createFileRoute("/artists/$name_/albums_/$album")({
   component: ArtistAlbumDetailRoute,
 });
 

@@ -1,7 +1,7 @@
-import { defineConfig } from 'oxfmt';
-import fmt from '@mengtaoxin/oxc-config/fmt';
+import { defineConfig } from "oxfmt";
+import fmt from "@smtsh/oxc-config/fmt";
 
 export default defineConfig({
   ...fmt,
-  ignorePatterns: [...(fmt.ignorePatterns ?? []), 'coverage/', 'src/routeTree.gen.ts'],
+  ignorePatterns: [...(fmt.ignorePatterns ?? []), "coverage/", "src/routeTree.gen.ts"],
 });

@@ -1,24 +1,24 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { PLAYER_STORAGE_KEY, serializePlayerState } from '../playerStateCodec';
-import { createPlayerPersist } from '../playerPersist';
+import { PLAYER_STORAGE_KEY, serializePlayerState } from "../playerStateCodec";
+import { createPlayerPersist } from "../playerPersist";
 
-describe('createPlayerPersist', () => {
+describe("createPlayerPersist", () => {
   afterEach(() => {
     vi.useRealTimers();
   });
 
-  it('schedulePersist writes after the debounce delay', () => {
+  it("schedulePersist writes after the debounce delay", () => {
     vi.useFakeTimers();
     const setItem = vi.fn<(key: string, value: string) => void>();
     const persist = createPlayerPersist({
       getPayload: () => ({
-        queue: ['a'],
-        originalQueue: ['a'],
-        currentId: 'a',
+        queue: ["a"],
+        originalQueue: ["a"],
+        currentId: "a",
         currentIndex: 0,
         currentTime: 12,
-        repeatMode: 'off',
+        repeatMode: "off",
         shuffle: false,
       }),
       setItem,
@@ -30,18 +30,18 @@ describe('createPlayerPersist', () => {
     expect(setItem).toHaveBeenCalledWith(
       PLAYER_STORAGE_KEY,
       serializePlayerState({
-        queue: ['a'],
-        originalQueue: ['a'],
-        currentId: 'a',
+        queue: ["a"],
+        originalQueue: ["a"],
+        currentId: "a",
         currentIndex: 0,
         currentTime: 12,
-        repeatMode: 'off',
+        repeatMode: "off",
         shuffle: false,
       }),
     );
   });
 
-  it('flushPersist writes immediately and cancels a pending debounce', () => {
+  it("flushPersist writes immediately and cancels a pending debounce", () => {
     vi.useFakeTimers();
     const setItem = vi.fn<(key: string, value: string) => void>();
     const persist = createPlayerPersist({
@@ -51,7 +51,7 @@ describe('createPlayerPersist', () => {
         currentId: null,
         currentIndex: -1,
         currentTime: 0,
-        repeatMode: 'off',
+        repeatMode: "off",
         shuffle: false,
       }),
       setItem,
