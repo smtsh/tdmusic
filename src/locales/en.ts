@@ -128,6 +128,8 @@ export default {
     name: 'Title',
     artist: 'Artist',
     album: 'Album',
+    playlists: 'Playlists',
+    notInPlaylists: 'None',
     fromConfig: 'From configs.json',
     fromTags: 'From audio file tags',
     fromFileName: 'From file name',

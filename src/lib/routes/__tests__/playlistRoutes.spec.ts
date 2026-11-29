@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { findPlaylistById, playlistLabel, playlistPath } from '../playlistRoutes';
+import {
+  findPlaylistById,
+  playlistLabel,
+  playlistPath,
+  playlistsContainingTrack,
+} from '../playlistRoutes';
 import type { NormalizedPlaylist } from '../../catalog/normalizeCatalog';
 
 const playlists: NormalizedPlaylist[] = [
@@ -29,5 +34,20 @@ describe('playlistLabel', () => {
   it('uses the title when set and the id otherwise', () => {
     expect(playlistLabel(playlists[0]!)).toBe('My Playlist1');
     expect(playlistLabel(playlists[1]!)).toBe('favorites');
+  });
+});
+
+describe('playlistsContainingTrack', () => {
+  it('returns playlists whose trackIds include the track, in catalog order', () => {
+    const catalog: NormalizedPlaylist[] = [
+      { id: 'a', title: 'A', trackIds: ['t1', 't2'] },
+      { id: 'b', trackIds: ['t3'] },
+      { id: 'c', title: 'C', trackIds: ['t2'] },
+    ];
+    expect(playlistsContainingTrack(catalog, 't2')).toEqual([catalog[0], catalog[2]]);
+  });
+
+  it('returns an empty array when no playlist contains the track', () => {
+    expect(playlistsContainingTrack(playlists, 'missing')).toEqual([]);
   });
 });

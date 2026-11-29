@@ -3,7 +3,7 @@ import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { TrackListItem } from '@/components/TrackListItem';
-import { renderWithProviders } from '@/__tests__/renderWithProviders';
+import { renderWithProviders, renderWithTestRouter } from '@/__tests__/renderWithProviders';
 import i18n from '@/i18n';
 import { resetCacheDownloadStateForTests } from '@/lib/cache/cacheDownloadState';
 import { clearEnsureInFlight } from '@/lib/cache/cacheIngest';
@@ -13,6 +13,7 @@ import { resetManualDownloadsForTests } from '@/lib/cache/downloadQueue';
 import { ensureTrackCached, isTrackQueuedForDownload } from '@/lib/cache/musicCache';
 import type { DisplayTrack } from '@/lib/catalog/catalogIndex';
 import { resetPlayHistoryDbForTests } from '@/lib/playback/playHistoryStore';
+import { useCatalogStore } from '@/stores/catalog';
 
 function makeTrack(): DisplayTrack {
   return {
@@ -225,6 +226,43 @@ describe('TrackListItem', () => {
       await vi.waitFor(() => {
         expect(within(dialog).getByTestId('track-info-status')).toHaveTextContent('Not downloaded');
       });
+    });
+
+    it('lists playlists that contain the track as links', async () => {
+      useCatalogStore.setState({
+        playlists: [
+          { id: 'favs', title: 'Favorites', trackIds: ['t1', 'other'] },
+          { id: 'evening', trackIds: ['t1'] },
+          { id: 'other-list', title: 'Other', trackIds: ['x'] },
+        ],
+      });
+
+      const user = userEvent.setup();
+      const track = makeTrack();
+      await renderWithTestRouter({
+        component: () => <TrackListItem track={track} />,
+        extraPaths: ['/playlists/$name'],
+      });
+      await user.click(screen.getByTestId('track-actions'));
+      await user.click(screen.getByTestId('track-info'));
+      const dialog = await screen.findByRole('dialog', { name: 'Track info' });
+      const playlists = within(dialog).getByTestId('track-info-playlists');
+
+      const favorites = within(playlists).getByRole('link', { name: 'Favorites' });
+      expect(favorites).toHaveAttribute('href', '/playlists/favs');
+      const evening = within(playlists).getByRole('link', { name: 'evening' });
+      expect(evening).toHaveAttribute('href', '/playlists/evening');
+      expect(within(playlists).queryByRole('link', { name: 'Other' })).not.toBeInTheDocument();
+    });
+
+    it('says when the track is not in any playlist', async () => {
+      useCatalogStore.setState({
+        playlists: [{ id: 'other-list', title: 'Other', trackIds: ['x'] }],
+      });
+
+      const { dialog } = await openTrackInfo(makeTrack());
+
+      expect(within(dialog).getByTestId('track-info-playlists')).toHaveTextContent('None');
     });
   });
 });

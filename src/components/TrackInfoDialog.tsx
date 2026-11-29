@@ -1,7 +1,9 @@
 import { useId, useState, type ReactNode } from 'react';
+import { Link } from '@tanstack/react-router';
 import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
+import Chip from '@mui/material/Chip';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
@@ -16,6 +18,8 @@ import { localizeAlbumName, localizeArtistName } from '@/lib/catalog/displayLabe
 import type { DisplayTrack } from '@/lib/catalog/catalogIndex';
 import { formatBytes } from '@/lib/formatBytes';
 import { isPlayablePath } from '@/lib/paths';
+import { playlistLabel, playlistPath, playlistsContainingTrack } from '@/lib/routes/playlistRoutes';
+import { useCatalogStore } from '@/stores/catalog';
 
 type FieldSource = 'config' | 'tags' | 'fileName';
 
@@ -67,15 +71,20 @@ function Row({
   testId?: string;
   children: ReactNode;
 }) {
+  const textLike = typeof children === 'string' || typeof children === 'number';
   return (
     <>
       <Typography component="dt" variant="body2" color="text.secondary">
         {label}
       </Typography>
       <Box component="dd" data-testid={testId} sx={{ m: 0, overflowWrap: 'anywhere' }}>
-        <Typography component="span" variant="body2" sx={{ display: 'block' }}>
-          {children}
-        </Typography>
+        {textLike ? (
+          <Typography component="span" variant="body2" sx={{ display: 'block' }}>
+            {children}
+          </Typography>
+        ) : (
+          children
+        )}
         {hint ? (
           <Typography component="span" variant="caption" color="text.secondary">
             {hint}
@@ -89,6 +98,8 @@ function Row({
 function TrackInfoContent({ track }: { track: DisplayTrack }) {
   const { t, i18n } = useTranslation();
   const { details, failure, downloading, percent, queued, playStats } = useTrackInfo(track);
+  const playlists = useCatalogStore((s) => s.playlists);
+  const containingPlaylists = playlistsContainingTrack(playlists, track.id);
   const [coverSize, setCoverSize] = useState<{ width: number; height: number } | null>(null);
 
   const formatTime = (timestamp: number) => new Date(timestamp).toLocaleString(i18n.language);
@@ -132,6 +143,26 @@ function TrackInfoContent({ track }: { track: DisplayTrack }) {
           hint={sourceHint(fieldSource(track.album, extracted?.album))}
         >
           {localizeAlbumName(track.displayAlbum, t)}
+        </Row>
+        <Row label={t('trackInfo.playlists')} testId="track-info-playlists">
+          {containingPlaylists.length === 0 ? (
+            t('trackInfo.notInPlaylists')
+          ) : (
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', mx: -0.5 }}>
+              {containingPlaylists.map((playlist) => (
+                <Chip
+                  key={playlist.id}
+                  component={Link}
+                  to={playlistPath(playlist.id)}
+                  clickable
+                  size="small"
+                  label={playlistLabel(playlist)}
+                  variant="outlined"
+                  sx={{ m: 0.5 }}
+                />
+              ))}
+            </Box>
+          )}
         </Row>
       </Section>
 

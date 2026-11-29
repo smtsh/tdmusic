@@ -127,6 +127,8 @@ export default {
     name: '歌名',
     artist: '歌手',
     album: '专辑',
+    playlists: '播放列表',
+    notInPlaylists: '无',
     fromConfig: '来自 configs.json',
     fromTags: '来自音频文件标签',
     fromFileName: '来自文件名',
