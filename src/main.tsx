@@ -3,8 +3,6 @@ import { createRoot } from "react-dom/client";
 import { RouterProvider, createRouter } from "@tanstack/react-router";
 import { ThemeProvider, CssBaseline } from "@mui/material";
 import { routeTree } from "./routeTree.gen";
-import { ChunkErrorBoundary } from "@/components/ChunkErrorBoundary";
-import { installSpaUpdateNotice } from "@/lib/spaUpdateNotice";
 import { muiTheme } from "@/theme/muiTheme";
 import { bindAppCatalogBootstrap, bindAppManualDownloads } from "@/stores/bindAppCatalog";
 import "@/i18n";
@@ -25,11 +23,7 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <ThemeProvider theme={muiTheme}>
       <CssBaseline />
-      <ChunkErrorBoundary>
-        <RouterProvider router={router} />
-      </ChunkErrorBoundary>
+      <RouterProvider router={router} />
     </ThemeProvider>
   </StrictMode>,
 );
-
-void installSpaUpdateNotice();
