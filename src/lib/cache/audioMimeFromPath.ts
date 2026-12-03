@@ -42,11 +42,12 @@ export function audioMimeFromPath(path: string): string | undefined {
 
 /**
  * For playback object URLs: if the path implies an audio MIME and the stored
- * blob type is missing or not that MIME, return a same-bytes Blob with the
- * derived type. Does not mutate IndexedDB.
+ * blob type is missing or not that MIME, return a same-bytes view with the
+ * derived type. `slice` does not copy the file into a new buffer. Does not
+ * mutate the cache.
  */
 export function blobForPlayableObjectUrl(sourceUrl: string, blob: Blob): Blob {
   const mime = audioMimeFromPath(sourceUrl);
   if (!mime || blob.type === mime) return blob;
-  return new Blob([blob], { type: mime });
+  return blob.slice(0, blob.size, mime);
 }

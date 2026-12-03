@@ -28,6 +28,37 @@ describe("ensureTrackCached", () => {
     vi.restoreAllMocks();
   });
 
+  it("streams a prefetched download onto the audio file disk", async () => {
+    const sourceUrl = "https://example.com/disk.mp3";
+    const blob = vi.fn(() => Promise.reject(new Error("buffered the download")));
+    const chunks = [new Uint8Array([1, 2, 3]), new Uint8Array([4, 5])];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn<typeof fetch>().mockResolvedValue({
+        ok: true,
+        headers: new Headers({
+          "Content-Type": "audio/mpeg",
+          "Content-Length": "5",
+        }),
+        body: new ReadableStream<Uint8Array>({
+          start(controller) {
+            for (const chunk of chunks) controller.enqueue(chunk);
+            controller.close();
+          },
+        }),
+        blob,
+      } as unknown as Response),
+    );
+
+    await ensureTrackCached(sourceUrl, "disk");
+
+    expect(blob).not.toHaveBeenCalled();
+    const stored = await getCachedFile(sourceUrl);
+    expect(stored).toBeInstanceOf(File);
+    expect(new Uint8Array(await stored!.arrayBuffer())).toEqual(new Uint8Array([1, 2, 3, 4, 5]));
+    expect(await indexedDbAudioBlob(sourceUrl)).toBeNull();
+  });
+
   it("downloads remote audio once", async () => {
     const sourceUrl = "https://example.com/b.mp3";
     vi.stubGlobal("fetch", stubFetchBlob("bytes"));
@@ -301,6 +332,27 @@ describe("ensureTrackCached", () => {
     await prefetch;
   });
 });
+
+async function indexedDbAudioBlob(sourceUrl: string): Promise<Blob | null> {
+  const db = await new Promise<IDBDatabase>((resolve, reject) => {
+    const request = indexedDB.open("music-cache");
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => resolve(request.result);
+  });
+  try {
+    return await new Promise<Blob | null>((resolve, reject) => {
+      const tx = db.transaction("files", "readonly");
+      const request = tx.objectStore("files").get(`${sourceUrl}\0__audio__`);
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const value: unknown = request.result;
+        resolve(value instanceof Blob ? value : null);
+      };
+    });
+  } finally {
+    db.close();
+  }
+}
 
 function requestUrl(input: RequestInfo | URL): string {
   if (typeof input === "string") return input;

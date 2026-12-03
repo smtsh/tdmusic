@@ -1,11 +1,5 @@
-import {
-  isTrackCached,
-  putFiles,
-  putMeta,
-  deleteTrackCacheRecords,
-  AUDIO_FILE_KEY,
-  type TrackCacheMeta,
-} from "./cacheStore";
+import { writeAudioFile } from "./audioDisk";
+import { isTrackCached, putMeta, deleteTrackCacheRecords, type TrackCacheMeta } from "./cacheStore";
 import { ensureQuota } from "./cacheEviction";
 import {
   reportCacheDownload,
@@ -50,54 +44,21 @@ function emitProgress(
   onProgress?.(progress);
 }
 
-async function fetchAsBlob(
+function countingStream(
   sourceUrl: string,
-  signal: AbortSignal,
-  id?: string,
-  onProgress?: (progress: CacheProgress) => void,
-): Promise<Blob> {
-  const response = await fetch(sourceUrl, { cache: "no-cache", signal });
-  if (!response.ok) {
-    throw new Error(`downloadFailed:${response.status}`);
-  }
-
-  const totalHeader = response.headers.get("Content-Length");
-  const total = totalHeader ? Number.parseInt(totalHeader, 10) : null;
-  const body = response.body;
-  if (!body || total == null || !Number.isFinite(total)) {
-    const blob = await response.blob();
-    emitProgress(
-      sourceUrl,
-      id,
-      { phase: "download", loaded: blob.size, total: blob.size },
-      onProgress,
-    );
-    return blob;
-  }
-
-  const reader = body.getReader();
-  const chunks: Uint8Array[] = [];
+  id: string | undefined,
+  total: number | null,
+  onProgress: ((progress: CacheProgress) => void) | undefined,
+): { stream: TransformStream<Uint8Array, Uint8Array>; bytes: () => number } {
   let loaded = 0;
-  for (;;) {
-    // oxlint-disable-next-line no-await-in-loop -- stream chunks must be read in order
-    const { done, value } = await reader.read();
-    if (done) break;
-    if (value) {
-      chunks.push(value);
-      loaded += value.byteLength;
+  const stream = new TransformStream<Uint8Array, Uint8Array>({
+    transform(chunk, controller) {
+      loaded += chunk.byteLength;
       emitProgress(sourceUrl, id, { phase: "download", loaded, total }, onProgress);
-    }
-  }
-
-  const merged = new Uint8Array(loaded);
-  let offset = 0;
-  for (const chunk of chunks) {
-    merged.set(chunk, offset);
-    offset += chunk.byteLength;
-  }
-  return new Blob([merged], {
-    type: response.headers.get("Content-Type") ?? "audio/mpeg",
+      controller.enqueue(chunk);
+    },
   });
+  return { stream, bytes: () => loaded };
 }
 
 async function downloadAndStore(
@@ -116,10 +77,22 @@ async function downloadAndStore(
       downloadedAt: Date.now(),
     };
     await putMeta(pendingMeta);
-    const blob = await fetchAsBlob(sourceUrl, signal, id, onProgress);
+    const response = await fetch(sourceUrl, { cache: "no-cache", signal });
+    if (!response.ok) {
+      throw new Error(`downloadFailed:${response.status}`);
+    }
     signal.throwIfAborted();
-    await ensureQuota(blob.size);
-    await putFiles(sourceUrl, [{ relativePath: AUDIO_FILE_KEY, blob }]);
+
+    const totalHeader = response.headers.get("Content-Length");
+    const parsedTotal = totalHeader ? Number.parseInt(totalHeader, 10) : Number.NaN;
+    const total = Number.isFinite(parsedTotal) ? parsedTotal : null;
+    if (total != null) await ensureQuota(total);
+
+    const source = response.body ?? (await response.blob()).stream();
+    const counted = countingStream(sourceUrl, id, total, onProgress);
+    await writeAudioFile(sourceUrl, source.pipeThrough(counted.stream), signal);
+    if (total == null) await ensureQuota(0);
+
     const meta: TrackCacheMeta = {
       sourceUrl,
       id,
@@ -127,7 +100,8 @@ async function downloadAndStore(
       downloadedAt: Date.now(),
     };
     await putMeta(meta);
-    emitProgress(sourceUrl, id, { phase: "done", loaded: blob.size, total: blob.size }, onProgress);
+    const loaded = counted.bytes();
+    emitProgress(sourceUrl, id, { phase: "done", loaded, total: total ?? loaded }, onProgress);
   } catch (error) {
     if (isMusicCacheStorageError(error)) markMusicCacheUnavailable();
     await deleteTrackCacheRecords(sourceUrl).catch(() => {});

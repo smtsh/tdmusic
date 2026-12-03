@@ -1,35 +1,69 @@
 {
-  "version": 1,
   "skills": {
     "cursor-local-best-practices": {
-      "source": "smtsh/agent-kit",
-      "sourceType": "github",
+      "commit": "990cf9f5bc7140c5463b09dde18cdc07622f56bb",
+      "computedHash": "b90d5a932587c848ebe0a1b9db4f6fa8e1369cccbb0b0f1704f9a76660d5828c",
+      "installMode": "copy",
       "skillPath": "skills/cursor-local-best-practices/SKILL.md",
-      "computedHash": "45f05e1de9659ebedb30d5a7282471c6e4f6958728a1496640cc973d95dbe0f2"
+      "source": "smtsh/agent-kit",
+      "sourceType": "github"
     },
     "javascript-typescript-best-practices": {
-      "source": "smtsh/agent-kit",
-      "sourceType": "github",
+      "commit": "990cf9f5bc7140c5463b09dde18cdc07622f56bb",
+      "computedHash": "545489140c69bf32e3b57a4eb747645e65c5aed701e8da04389dd0b3c843ddf2",
+      "installMode": "copy",
       "skillPath": "skills/javascript-typescript-best-practices/SKILL.md",
-      "computedHash": "a5657d4d0469016ac4c9a36e62e97261c3186cea33110eee7fca5b2cd8c2232f"
+      "source": "smtsh/agent-kit",
+      "sourceType": "github"
+    },
+    "make-spec": {
+      "commit": "990cf9f5bc7140c5463b09dde18cdc07622f56bb",
+      "computedHash": "4a1406f1b4a0a02a648df852036b1cd85b0c14a5fcfe2ffa680e32f88557d286",
+      "installMode": "copy",
+      "skillPath": "skills/make-spec/SKILL.md",
+      "source": "smtsh/agent-kit",
+      "sourceType": "github"
     },
     "material-design-best-practices": {
-      "source": "smtsh/agent-kit",
-      "sourceType": "github",
+      "commit": "990cf9f5bc7140c5463b09dde18cdc07622f56bb",
+      "computedHash": "66e630cfa6f7cbc015d801ab9fe5c9a567fec06ef933dd456b4563c64cbf0fb5",
+      "installMode": "copy",
       "skillPath": "skills/material-design-best-practices/SKILL.md",
-      "computedHash": "35169a495a90e231815637e002b7608b99da197395acb48ebc9a16a657ab88ea"
+      "source": "smtsh/agent-kit",
+      "sourceType": "github"
+    },
+    "port-and-process-management": {
+      "commit": "990cf9f5bc7140c5463b09dde18cdc07622f56bb",
+      "computedHash": "703d450e0c5248171db25ad6fed7401576c2cd0478f4a68219fa0e8e718e1a39",
+      "installMode": "copy",
+      "skillPath": "skills/port-and-process-management/SKILL.md",
+      "source": "smtsh/agent-kit",
+      "sourceType": "github"
     },
     "react-best-practices": {
-      "source": "smtsh/agent-kit",
-      "sourceType": "github",
+      "commit": "990cf9f5bc7140c5463b09dde18cdc07622f56bb",
+      "computedHash": "0915e0b730c5dc881b20132c5de4f6f436e1b148e48dceba03a868b7afb96ee6",
+      "installMode": "copy",
       "skillPath": "skills/react-best-practices/SKILL.md",
-      "computedHash": "8e687548f79504c7338d26a8c5b165d72a974356d63cade5ebcd8ff2e333296d"
+      "source": "smtsh/agent-kit",
+      "sourceType": "github"
+    },
+    "resolve-spec": {
+      "commit": "990cf9f5bc7140c5463b09dde18cdc07622f56bb",
+      "computedHash": "c90110fb6c362b316bbcf5fd95984ae348deb0c34e8a8e44c9e1c2d5cc520600",
+      "installMode": "copy",
+      "skillPath": "skills/resolve-spec/SKILL.md",
+      "source": "smtsh/agent-kit",
+      "sourceType": "github"
     },
     "test-driven-development": {
-      "source": "smtsh/agent-kit",
-      "sourceType": "github",
+      "commit": "990cf9f5bc7140c5463b09dde18cdc07622f56bb",
+      "computedHash": "aa80678a9a87fcefde554b75e5075605d604aa011881862aba7da2de8ad196e5",
+      "installMode": "copy",
       "skillPath": "skills/test-driven-development/SKILL.md",
-      "computedHash": "2ddc9b6089df9638b999ed2666190fd1e859088e0e9e55bcef32c59b7ea14857"
+      "source": "smtsh/agent-kit",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

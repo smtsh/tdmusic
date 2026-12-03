@@ -1,5 +1,12 @@
 import Dexie, { type EntityTable, type Table } from "dexie";
 
+import {
+  audioFilesTotalBytes,
+  clearAudioFiles,
+  deleteAudioFile,
+  installMemoryAudioFileDiskForTests,
+  readAudioFile,
+} from "./audioDisk";
 import { blobForPlayableObjectUrl } from "./audioMimeFromPath";
 
 export type TrackCacheMeta = {
@@ -78,6 +85,10 @@ export async function getCachedFile(
   sourceUrl: string,
   relativePath: string = AUDIO_FILE_KEY,
 ): Promise<Blob | null> {
+  if (relativePath === AUDIO_FILE_KEY) {
+    const file = await readAudioFile(sourceUrl);
+    if (file) return file;
+  }
   const blob = await db.files.get(fileRecordKey(sourceUrl, relativePath));
   return blob instanceof Blob ? blob : null;
 }
@@ -175,9 +186,9 @@ export async function listTrackMetas(): Promise<TrackCacheMeta[]> {
   return db.meta.toArray();
 }
 
-/** Total size of cached audio and cover blobs in the files store. */
+/** Total size of on-disk audio files plus cover (and legacy audio) blobs. */
 export async function getMusicCacheSizeBytes(): Promise<number> {
-  let total = 0;
+  let total = await audioFilesTotalBytes();
   await db.files.each((value) => {
     if (value instanceof Blob) total += value.size;
   });
@@ -186,6 +197,7 @@ export async function getMusicCacheSizeBytes(): Promise<number> {
 
 export async function deleteTrackCacheRecords(sourceUrl: string): Promise<void> {
   revokeBlobUrlsForSource(sourceUrl);
+  await deleteAudioFile(sourceUrl);
 
   await db.transaction("rw", db.meta, db.files, db.trackMeta, async () => {
     await Promise.all([
@@ -198,6 +210,7 @@ export async function deleteTrackCacheRecords(sourceUrl: string): Promise<void> 
 
 export async function clearAllCacheRecords(): Promise<void> {
   revokeAllBlobUrls();
+  await clearAudioFiles();
 
   await db.transaction("rw", db.meta, db.files, db.trackMeta, async () => {
     await Promise.all([db.meta.clear(), db.files.clear(), db.trackMeta.clear()]);
@@ -223,6 +236,7 @@ export async function clearDownloadQueue(): Promise<void> {
 
 /** Clear all records and in-memory blob URLs (tests). */
 export async function resetCacheDbForTests(): Promise<void> {
+  installMemoryAudioFileDiskForTests();
   await Promise.all([clearAllCacheRecords(), clearDownloadQueue()]);
 }
 
